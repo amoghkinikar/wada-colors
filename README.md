@@ -1,6 +1,6 @@
 # wada: colors for scientific figures
 
-*Version 0.1.0. Last updated on 1 January 2027, 12:54 (UTC+1).*
+*Version 0.1.0. Last updated on 1 January 2027, 13:37 (UTC+1).*
 
 wada is a Python library that optimizes the colors of scientific figures. It chooses colors for matplotlib figures, checks whether readers
 can tell these colors apart, and repairs the colors that are too similar. The checks include red-green color blindness. If you already
@@ -78,6 +78,9 @@ colormaps below.
 
 *Twenty sequential colormaps on the same picture, which shows a pollen grain of a morning glory. The [gallery](wada/docs/gallery.md) shows
 the other colormaps. Picture: Electron Microscope Facility, Dartmouth College, public domain.*
+
+The [interactive 3D page](https://amoghkinikar.github.io/wada-colors/) shows the path of each colormap through the space of colors. You can also
+make a colormap of your own there.
 
 ### Checking colors with `check()`
 
