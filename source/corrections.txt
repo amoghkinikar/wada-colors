@@ -1,0 +1,32 @@
+Fawn, #ba9b89
+Coral Red, #e9736a
+Old Rose, #bf6063
+Scarlet, #aa2e31
+Indian Lake, #a94458
+Red, #782631
+Brown, #8d5a41
+Golden Yellow, #cc8937
+Olive Ocher, #c0a557
+English Red, #c54e2e
+Citrine, #a38e4f
+Pale Raw Umber, #816646
+Mars Brown Tobacco, #72523f
+Vandyke Brown, #644338
+Dark Greenish Glaucous, #95a17d
+Rainette Green, #7b7b59
+Sea Green, #359b86
+Benzol Green, #06828e
+Oil Green, #6c733d
+Deep Slate Olive, #413f3b
+Cobalt Green, #67c98f
+Cerulean Blue, #1775a3
+Dark Tyrian Blue, #3b465e
+Dull Violet Black, #2d2e3d
+Deep Indigo, #332a35
+Deep Slate Green, #33383b
+Light Mauve, #7d5fb3
+Dark Soft Violet, #5a557b
+Violet Carmine, #5f2c43
+Neutral Gray, #a7a7a3
+Mineral Gray, #918f80
+Black, #272325

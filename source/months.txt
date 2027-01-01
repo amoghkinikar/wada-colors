@@ -1,0 +1,72 @@
+January 1: Seashell Pink 70, White 7.5, Sulphur Yellow 7.5, Glaucous Green 7.5, Grayish Lavender B 7.5
+January 2: Citron Yellow 56, Light Pinkish Cinnamon 7.333, Naples Yellow 7.333, Pale Burnt Lake 7.333, Raw Sienna 7.333, Pinkish Cinnamon 7.333, Citrine 7.333
+January 3: Vandyke Brown 70, Light Porcelain Green 7.5, Ecru 7.5, Dark Citrine 7.5, Deep Violet Plumbeous 7.5
+January 4: Burnt Sienna 63, Yellow Orange 7.4, Light Pinkish Cinnamon 7.4, Old Rose 7.4, Hermosa Pink 7.4, Red 7.4
+January 5: Black 63, Spectrum Red 7.4, Ivory Buff 7.4, Dark Tyrian Blue 7.4, Cobalt Green 7.4, Warm Gray 7.4
+January 6: Grayish Lavender B 63, Apricot Yellow 7.4, Old Rose 7.4, Deep Violet Plumbeous 7.4, Violet Blue 7.4, Maple 7.4
+February 1: Light Glaucous Blue 70, Red 7.5, Venice Green 7.5, White 7.5, Citrine 7.5
+February 2: Lilac 70, Diamine Green 7.5, Sulphine Yellow 7.5, Dull Violet Black 7.5, Kronbergs Green 7.5
+February 3: Dull Citrine 63, Deep Indigo 7.4, English Red 7.4, Khaki 7.4, Andover Green 7.4, Yellow Ocher 7.4
+February 4: White 70, Eugenia Red B 7.5, Vistoris Lake 7.5, Mineral Gray 7.5, Maple 7.5
+February 5: Indian Lake 63, Fawn 7.4, Red 7.4, Spinel Red 7.4, Spectrum Red 7.4, Aconite Violet 7.4
+February 6: Deep Lyons Blue 70, Dull Blue Violet 7.5, Ivory Buff 7.5, Khaki 7.5, Neutral Gray 7.5
+March 1: Deep Indigo 70, Green 7.5, Pale Lemon Yellow 7.5, Peach Red 7.5, Nile Blue 7.5
+March 2: Seashell Pink 56, Carmine Red 7.333, Cameo Pink 7.333, Buffy Citrine 7.333, Pinkish Cinnamon 7.333, Nile Blue 7.333, Deep Slate Green 7.333
+March 3: Scarlet 63, Cotinga Purple 7.4, Sudan Brown 7.4, Olive Buff 7.4, Eupatorium Purple 7.4, Fresh Color 7.4
+March 4: Dark Soft Violet 56, Light Glaucous Blue 7.333, Cerulean Blue 7.333, Grayish Lavender B 7.333, Helvetia Blue 7.333, Grayish Lavender A 7.333, Deep Lyons Blue 7.333
+March 5: Light Glaucous Blue 70, Ocher Red 7.5, Dark Medici Blue 7.5, Vinaceous Cinnamon 7.5, Deep Indigo 7.5
+March 6: Olive Ocher 63, Vandar Poel's Blue 7.4, Chromium Green 7.4, Eugenia Red B 7.4, Golden Yellow 7.4, Light Brownish Olive 7.4
+April 1: Ivory Buff 70, Deep Lyons Blue 15, Grayish Lavender A 15
+April 2: Yellow 70, Cobalt Green 7.5, Hermosa Pink 7.5, Calamine Blue 7.5, Turquoise Green 7.5
+April 3: Helvetia Blue 70, Dull Violet Black 7.5, Raw Sienna 7.5, Sulphur Yellow 7.5, Spinel Red 7.5
+April 4: Cobalt Green 78, Cinnamon Buff 7.333, Laelia Pink 7.333, Green 7.333
+April 5: Grayish Lavender B 70, Citron Yellow 7.5, Pale Lemon Yellow 7.5, Light Glaucous Blue 7.5, Neutral Gray 7.5
+April 6: Eosine Pink 70, Eugenia Red B 7.5, Fawn 7.5, Olympic Blue 7.5, Olive Yellow 7.5
+May 1: Olympic Blue 78, Eosine Pink 7.333, Seashell Pink 7.333, Purple Drab 7.333
+May 2: Dusky Madder Violet 78, Sulphur Yellow 7.333, Pyrite Yellow 7.333, Cinnamon Buff 7.333
+May 3: Pansy Purple 70, Naples Yellow 7.5, Fawn 7.5, Corinthian Pink 7.5, Grenadine Pink 7.5
+May 4: Fawn 70, Vistoris Lake 15, Eosine Pink 15
+May 5: Citrine 70, Pyrite Yellow 7.5, Naples Yellow 7.5, Blackish Olive 7.5, Artemisia Green 7.5
+May 6: Cameo Pink 63, English Red 7.4, Deep Slate Green 7.4, Artemisia Green 7.4, Blackish Olive 7.4, Orange Citrine 7.4
+June 1: Orange 78, Deep Slate Green 7.333, Artemisia Green 7.333, Pale King's Blue 7.333
+June 2: Dull Violet Black 70, Pale King's Blue 15, Tawny Olive 15
+June 3: Vinaceous Cinnamon 63, Lemon Yellow 7.4, Laelia Pink 7.4, White 7.4, Olive Buff 7.4, Salvia Blue 7.4
+June 4: Vistoris Lake 78, Light Green 7.333, Seashell Pink 7.333, Vandyke Brown 7.333
+June 5: Dull Viridian Green 70, Pomegranate Purple 7.5, Fresh Color 7.5, Dark Perilla Purple 7.5, Light Brown Drab 7.5
+June 6: Pale Purplish Vinaceous 70, Calamine Blue 7.5, Deep Slate Green 7.5, Citron Yellow 7.5, Old Rose 7.5
+July 1: Helvetia Blue 70, Violet Blue 15, Neutral Gray 15
+July 2: White 66, Eosine Pink 11.33, Spectrum Red 11.33, Deep Indigo 11.33
+July 3: Orange Rufous 70, Violet Blue 7.5, Blue Violet 7.5, Lilac 7.5, Grayish Lavender B 7.5
+July 4: Grape Green 70, Sulphur Yellow 15, Sea Green 15
+July 5: Cobalt Green 66, Peacock Blue 11.33, Sepia 11.33, White 11.33
+July 6: Cream Yellow 78, Orange 7.333, Oil Green 7.333, Lincoln Green 7.333
+August 1: Night Green 78, Pale Cinnamon-Pink 7.333, Ivory Buff 7.333, Laelia Pink 7.333
+August 2: Vandar Poel's Blue 66, Light Glaucous Blue 11.33, Sea-foam Yellow 11.33, Mineral Gray 11.33
+August 3: Rosolanc Purple 78, Dull Purplish Black 7.333, Cinnamon Buff 7.333, Peacock Blue 7.333
+August 4: Pale Ecru-Drab 70, Pale King's Blue 7.5, Grape Green 7.5, Pale Methyl Blue 7.5, Violet Ultramarine 7.5
+August 5: Naples Yellow 70, Pale Methyl Blue 7.5, Coral Red 7.5, Eugenia Red B 7.5, Dull Purplish Black 7.5
+August 6: White 66, Vandar Poel's Blue 11.33, Neutral Gray 11.33, Corinthian Pink 11.33
+September 1: Pale Ecru-Drab 66, Cotinga Purple 11.33, Hermosa Pink 11.33, Hydrangea Red 11.33
+September 2: Olive Buff 70, Dull Citrine 15, Light Brownish Olive 15
+September 3: Blue 70, Dark Greenish Glaucous 7.5, White 7.5, Dusky Green 7.5, Pistachio Green 7.5
+September 4: Sulphine Yellow 70, Dull Violet Black 15, Blue 15
+September 5: Dusky Green 66, Cossack Green 11.33, Spectrum Red 11.33, Yellow Green 11.33
+September 6: Buffy Citrine 78, Pale Lemon Yellow 7.333, Light Brown Drab 7.333, Light Glaucous Blue 7.333
+October 1: Green Blue 56, Sulphur Yellow 11, Dull Violet Black 11, Vandyke Red 11, Taupe Brown 11
+October 2: Ivory Buff 70, Fresh Color 15, Raw Sienna 15
+October 3: Deep Slate Olive 66, Red Orange 11.33, Light Brownish Olive 11.33, Orange Citrine 11.33
+October 4: Vistoris Lake 70, Light Glaucous Blue 15, Deep Indigo 15
+October 5: Glaucous Green 66, Light Pinkish Cinnamon 11.33, Mars Brown 11.33, Citron Yellow 11.33
+October 6: Apricot Orange 63, Seashell Pink 7.4, Ochraceous Salmon 7.4, Cinnamon Rufous 7.4, Fawn 7.4, Indian Lake 7.4
+November 1: Andover Green 70, Deep Indigo 15, Orange Rufous 15
+November 2: Cameo Pink 66, Lilac 11.33, Dusky Madder Violet 11.33, Grayish Lavender A 11.33
+November 3: Slate Color 70, Glaucous Green 7.5, Pomegranate Purple 7.5, Sulphur Yellow 7.5, Pale King's Blue 7.5
+November 4: Red Orange 66, Black 11.33, Dark Medici Blue 11.33, Ivory Buff 11.33
+November 5: Dull Viridian Green 70, Lincoln Green 15, Etruscan Red 15
+November 6: Corinthian Pink 70, Spectrum Red 7.5, Pale Lemon Yellow 7.5, Pinkish Cinnamon 7.5, Yellow 7.5
+December 1: Orange Rufous 66, Yellow Ocher 11.33, Dull Violet Black 11.33, Artemisia Green 11.33
+December 2: Indian Lake 70, Vandar Poel's Blue 7.5, Dark Greenish Glaucous 7.5, Sulphur Yellow 7.5, Olive Ocher 7.5
+December 3: Black 70, Jasper Red 15, Pale King's Blue 15
+December 4: Sulphine Yellow 66, Cossack Green 11.33, Dull Violet Black 11.33, Pale Turtle Green 11.33
+December 5: Fawn 70, Sudan Brown 7.5, Slate Color 7.5, Pale King's Blue 7.5, Mineral Gray 7.5
+December 6: Salvia Blue 70, Pale Lemon Yellow 7.5, Sepia 7.5, Jasper Red 7.5, Neutral Gray 7.5

@@ -1,0 +1,1340 @@
+{
+"source": "Paul Centore (2016), sRGB centroids for the ISCC-NBS colour system, Tables 2-4: the centroid of each ISCC-NBS Level 3 category (Kelly and Judd 1955, NBS Circular 553; 1976, NBS Special Publication 440), for a sRGB screen. null: the category has no colors a screen can show.",
+"centroids": [
+{
+"number": 1,
+"name": "vivid pink",
+"hex": "#fd7992"
+},
+{
+"number": 2,
+"name": "strong pink",
+"hex": "#f48fa0"
+},
+{
+"number": 3,
+"name": "deep pink",
+"hex": "#e66980"
+},
+{
+"number": 4,
+"name": "light pink",
+"hex": "#f8c3ce"
+},
+{
+"number": 5,
+"name": "moderate pink",
+"hex": "#e2a3ae"
+},
+{
+"number": 6,
+"name": "dark pink",
+"hex": "#c5808a"
+},
+{
+"number": 7,
+"name": "pale pink",
+"hex": "#efd1dc"
+},
+{
+"number": 8,
+"name": "grayish pink",
+"hex": "#cbadb7"
+},
+{
+"number": 9,
+"name": "pinkish white",
+"hex": "#efdde5"
+},
+{
+"number": 10,
+"name": "pinkish gray",
+"hex": "#c7b6bd"
+},
+{
+"number": 11,
+"name": "vivid red",
+"hex": "#d51c3c"
+},
+{
+"number": 12,
+"name": "strong red",
+"hex": "#bf344b"
+},
+{
+"number": 13,
+"name": "deep red",
+"hex": "#87122d"
+},
+{
+"number": 14,
+"name": "very deep red",
+"hex": "#5c0625"
+},
+{
+"number": 15,
+"name": "moderate red",
+"hex": "#b14955"
+},
+{
+"number": 16,
+"name": "dark red",
+"hex": "#742434"
+},
+{
+"number": 17,
+"name": "very dark red",
+"hex": "#481127"
+},
+{
+"number": 18,
+"name": "light grayish red",
+"hex": "#b4888d"
+},
+{
+"number": 19,
+"name": "grayish red",
+"hex": "#985d62"
+},
+{
+"number": 20,
+"name": "dark grayish red",
+"hex": "#53383e"
+},
+{
+"number": 21,
+"name": "blackish red",
+"hex": "#332127"
+},
+{
+"number": 22,
+"name": "reddish gray",
+"hex": "#928186"
+},
+{
+"number": 23,
+"name": "dark reddish gray",
+"hex": "#5d4e53"
+},
+{
+"number": 24,
+"name": "reddish black",
+"hex": "#30262b"
+},
+{
+"number": 25,
+"name": "vivid yellowish pink",
+"hex": "#fd7e5d"
+},
+{
+"number": 26,
+"name": "strong yellowish pink",
+"hex": "#f59080"
+},
+{
+"number": 27,
+"name": "deep yellowish pink",
+"hex": "#ef6366"
+},
+{
+"number": 28,
+"name": "light yellowish pink",
+"hex": "#f8c4b6"
+},
+{
+"number": 29,
+"name": "moderate yellowish pink",
+"hex": "#e2a698"
+},
+{
+"number": 30,
+"name": "dark yellowish pink",
+"hex": "#c9807e"
+},
+{
+"number": 31,
+"name": "pale yellowish pink",
+"hex": "#f1d3d1"
+},
+{
+"number": 32,
+"name": "grayish yellowish pink",
+"hex": "#cbacac"
+},
+{
+"number": 33,
+"name": "brownish pink",
+"hex": "#cbafa7"
+},
+{
+"number": 34,
+"name": "vivid reddish orange",
+"hex": "#e83b1b"
+},
+{
+"number": 35,
+"name": "strong reddish orange",
+"hex": "#db5d3b"
+},
+{
+"number": 36,
+"name": "deep reddish orange",
+"hex": "#af3318"
+},
+{
+"number": 37,
+"name": "moderate reddish orange",
+"hex": "#cd6952"
+},
+{
+"number": 38,
+"name": "dark reddish orange",
+"hex": "#a2402b"
+},
+{
+"number": 39,
+"name": "grayish reddish orange",
+"hex": "#b97565"
+},
+{
+"number": 40,
+"name": "strong reddish brown",
+"hex": "#8b1c0e"
+},
+{
+"number": 41,
+"name": "deep reddish brown",
+"hex": "#610f12"
+},
+{
+"number": 42,
+"name": "light reddish brown",
+"hex": "#ac7a73"
+},
+{
+"number": 43,
+"name": "moderate reddish brown",
+"hex": "#7d423b"
+},
+{
+"number": 44,
+"name": "dark reddish brown",
+"hex": "#461d1e"
+},
+{
+"number": 45,
+"name": "light grayish reddish brown",
+"hex": "#9e7f7a"
+},
+{
+"number": 46,
+"name": "grayish reddish brown",
+"hex": "#6c4d4b"
+},
+{
+"number": 47,
+"name": "dark grayish reddish brown",
+"hex": "#43292a"
+},
+{
+"number": 48,
+"name": "vivid orange",
+"hex": "#f7760b"
+},
+{
+"number": 49,
+"name": "brilliant orange",
+"hex": null
+},
+{
+"number": 50,
+"name": "strong orange",
+"hex": "#ea8127"
+},
+{
+"number": 51,
+"name": "deep orange",
+"hex": "#c26012"
+},
+{
+"number": 52,
+"name": "light orange",
+"hex": "#fbaf82"
+},
+{
+"number": 53,
+"name": "moderate orange",
+"hex": "#de8d5c"
+},
+{
+"number": 54,
+"name": "brownish orange",
+"hex": "#b26633"
+},
+{
+"number": 55,
+"name": "strong brown",
+"hex": "#8a4416"
+},
+{
+"number": 56,
+"name": "deep brown",
+"hex": "#571a07"
+},
+{
+"number": 57,
+"name": "light brown",
+"hex": "#ad7c63"
+},
+{
+"number": 58,
+"name": "moderate brown",
+"hex": "#724a38"
+},
+{
+"number": 59,
+"name": "dark brown",
+"hex": "#442112"
+},
+{
+"number": 60,
+"name": "light grayish brown",
+"hex": "#997f75"
+},
+{
+"number": 61,
+"name": "grayish brown",
+"hex": "#674f48"
+},
+{
+"number": 62,
+"name": "dark grayish brown",
+"hex": "#3e2c28"
+},
+{
+"number": 63,
+"name": "light brownish gray",
+"hex": "#928281"
+},
+{
+"number": 64,
+"name": "brownish gray",
+"hex": "#605251"
+},
+{
+"number": 65,
+"name": "brownish black",
+"hex": "#2b211e"
+},
+{
+"number": 66,
+"name": "vivid orange yellow",
+"hex": null
+},
+{
+"number": 67,
+"name": "brilliant orange yellow",
+"hex": "#ffbe50"
+},
+{
+"number": 68,
+"name": "strong orange yellow",
+"hex": "#f0a121"
+},
+{
+"number": 69,
+"name": "deep orange yellow",
+"hex": "#d08511"
+},
+{
+"number": 70,
+"name": "light orange yellow",
+"hex": "#fcc27c"
+},
+{
+"number": 71,
+"name": "moderate orange yellow",
+"hex": "#e7a75d"
+},
+{
+"number": 72,
+"name": "dark orange yellow",
+"hex": "#c38639"
+},
+{
+"number": 73,
+"name": "pale orange yellow",
+"hex": "#eec6a6"
+},
+{
+"number": 74,
+"name": "strong yellowish brown",
+"hex": "#9e671d"
+},
+{
+"number": 75,
+"name": "deep yellowish brown",
+"hex": "#673f0b"
+},
+{
+"number": 76,
+"name": "light yellowish brown",
+"hex": "#c49a74"
+},
+{
+"number": 77,
+"name": "moderate yellowish brown",
+"hex": "#886648"
+},
+{
+"number": 78,
+"name": "dark yellowish brown",
+"hex": "#50341a"
+},
+{
+"number": 79,
+"name": "light grayish yellowish brown",
+"hex": "#b49b8d"
+},
+{
+"number": 80,
+"name": "grayish yellowish brown",
+"hex": "#7e695d"
+},
+{
+"number": 81,
+"name": "dark grayish yellowish brown",
+"hex": "#4d3d33"
+},
+{
+"number": 82,
+"name": "vivid yellow",
+"hex": "#f1bf15"
+},
+{
+"number": 83,
+"name": "brilliant yellow",
+"hex": "#f7ce50"
+},
+{
+"number": 84,
+"name": "strong yellow",
+"hex": "#d9ae2f"
+},
+{
+"number": 85,
+"name": "deep yellow",
+"hex": "#b88f16"
+},
+{
+"number": 86,
+"name": "light yellow",
+"hex": "#f4d284"
+},
+{
+"number": 87,
+"name": "moderate yellow",
+"hex": "#d2af63"
+},
+{
+"number": 88,
+"name": "dark yellow",
+"hex": "#b08f42"
+},
+{
+"number": 89,
+"name": "pale yellow",
+"hex": "#efd7b2"
+},
+{
+"number": 90,
+"name": "grayish yellow",
+"hex": "#c8b18b"
+},
+{
+"number": 91,
+"name": "dark grayish yellow",
+"hex": "#a99066"
+},
+{
+"number": 92,
+"name": "yellowish white",
+"hex": "#eedfda"
+},
+{
+"number": 93,
+"name": "yellowish gray",
+"hex": "#c6b9b1"
+},
+{
+"number": 94,
+"name": "light olive brown",
+"hex": "#997736"
+},
+{
+"number": 95,
+"name": "moderate olive brown",
+"hex": "#705420"
+},
+{
+"number": 96,
+"name": "dark olive brown",
+"hex": "#3f2c10"
+},
+{
+"number": 97,
+"name": "vivid greenish yellow",
+"hex": "#ebdd21"
+},
+{
+"number": 98,
+"name": "brilliant greenish yellow",
+"hex": "#e9dc55"
+},
+{
+"number": 99,
+"name": "strong greenish yellow",
+"hex": "#c4b827"
+},
+{
+"number": 100,
+"name": "deep greenish yellow",
+"hex": "#a29812"
+},
+{
+"number": 101,
+"name": "light greenish yellow",
+"hex": "#e9dd8a"
+},
+{
+"number": 102,
+"name": "moderate greenish yellow",
+"hex": "#c0b55e"
+},
+{
+"number": 103,
+"name": "dark greenish yellow",
+"hex": "#9e953c"
+},
+{
+"number": 104,
+"name": "pale greenish yellow",
+"hex": "#e6dcab"
+},
+{
+"number": 105,
+"name": "grayish greenish yellow",
+"hex": "#beb584"
+},
+{
+"number": 106,
+"name": "light olive",
+"hex": "#8b7d2e"
+},
+{
+"number": 107,
+"name": "moderate olive",
+"hex": "#64591a"
+},
+{
+"number": 108,
+"name": "dark olive",
+"hex": "#352e0a"
+},
+{
+"number": 109,
+"name": "light grayish olive",
+"hex": "#8e856f"
+},
+{
+"number": 110,
+"name": "grayish olive",
+"hex": "#5d553f"
+},
+{
+"number": 111,
+"name": "dark grayish olive",
+"hex": "#35301c"
+},
+{
+"number": 112,
+"name": "light olive gray",
+"hex": "#8f877f"
+},
+{
+"number": 113,
+"name": "olive gray",
+"hex": "#58514a"
+},
+{
+"number": 114,
+"name": "olive black",
+"hex": "#23211c"
+},
+{
+"number": 115,
+"name": "vivid yellow green",
+"hex": "#a7dc26"
+},
+{
+"number": 116,
+"name": "brilliant yellow green",
+"hex": "#c3df69"
+},
+{
+"number": 117,
+"name": "strong yellow green",
+"hex": "#82a12b"
+},
+{
+"number": 118,
+"name": "deep yellow green",
+"hex": "#486c0e"
+},
+{
+"number": 119,
+"name": "light yellow green",
+"hex": "#cedb9f"
+},
+{
+"number": 120,
+"name": "moderate yellow green",
+"hex": "#8b9a5f"
+},
+{
+"number": 121,
+"name": "pale yellow green",
+"hex": "#d7d7c1"
+},
+{
+"number": 122,
+"name": "grayish yellow green",
+"hex": "#979a85"
+},
+{
+"number": 123,
+"name": "strong olive green",
+"hex": "#2c5506"
+},
+{
+"number": 124,
+"name": "deep olive green",
+"hex": null
+},
+{
+"number": 125,
+"name": "moderate olive green",
+"hex": "#495b22"
+},
+{
+"number": 126,
+"name": "dark olive green",
+"hex": "#20340b"
+},
+{
+"number": 127,
+"name": "grayish olive green",
+"hex": "#545947"
+},
+{
+"number": 128,
+"name": "dark grayish olive green",
+"hex": "#2f3326"
+},
+{
+"number": 129,
+"name": "vivid yellowish green",
+"hex": "#3fd740"
+},
+{
+"number": 130,
+"name": "brilliant yellowish green",
+"hex": "#87d989"
+},
+{
+"number": 131,
+"name": "strong yellowish green",
+"hex": "#39964a"
+},
+{
+"number": 132,
+"name": "deep yellowish green",
+"hex": "#176a1e"
+},
+{
+"number": 133,
+"name": "very deep yellowish green",
+"hex": "#054208"
+},
+{
+"number": 134,
+"name": "very light yellowish green",
+"hex": "#c5edc4"
+},
+{
+"number": 135,
+"name": "light yellowish green",
+"hex": "#9cc69c"
+},
+{
+"number": 136,
+"name": "moderate yellowish green",
+"hex": "#669069"
+},
+{
+"number": 137,
+"name": "dark yellowish green",
+"hex": "#2f5d3a"
+},
+{
+"number": 138,
+"name": "very dark yellowish green",
+"hex": "#10361a"
+},
+{
+"number": 139,
+"name": "vivid green",
+"hex": "#23eaa5"
+},
+{
+"number": 140,
+"name": "brilliant green",
+"hex": "#49d0a3"
+},
+{
+"number": 141,
+"name": "strong green",
+"hex": "#158a66"
+},
+{
+"number": 142,
+"name": "deep green",
+"hex": null
+},
+{
+"number": 143,
+"name": "very light green",
+"hex": "#a6e2ca"
+},
+{
+"number": 144,
+"name": "light green",
+"hex": "#6fac95"
+},
+{
+"number": 145,
+"name": "moderate green",
+"hex": "#337762"
+},
+{
+"number": 146,
+"name": "dark green",
+"hex": "#164e3d"
+},
+{
+"number": 147,
+"name": "very dark green",
+"hex": "#0c2e24"
+},
+{
+"number": 148,
+"name": "very pale green",
+"hex": "#c7d9d6"
+},
+{
+"number": 149,
+"name": "pale green",
+"hex": "#94a6a3"
+},
+{
+"number": 150,
+"name": "grayish green",
+"hex": "#61716e"
+},
+{
+"number": 151,
+"name": "dark grayish green",
+"hex": "#394746"
+},
+{
+"number": 152,
+"name": "blackish green",
+"hex": "#1f2a2a"
+},
+{
+"number": 153,
+"name": "greenish white",
+"hex": "#e0e2e5"
+},
+{
+"number": 154,
+"name": "light greenish gray",
+"hex": "#babec1"
+},
+{
+"number": 155,
+"name": "greenish gray",
+"hex": "#848888"
+},
+{
+"number": 156,
+"name": "dark greenish gray",
+"hex": "#545858"
+},
+{
+"number": 157,
+"name": "greenish black",
+"hex": "#212626"
+},
+{
+"number": 158,
+"name": "vivid bluish green",
+"hex": "#13fcd5"
+},
+{
+"number": 159,
+"name": "brilliant bluish green",
+"hex": "#35d7ce"
+},
+{
+"number": 160,
+"name": "strong bluish green",
+"hex": "#0d8f82"
+},
+{
+"number": 161,
+"name": "deep bluish green",
+"hex": null
+},
+{
+"number": 162,
+"name": "very light bluish green",
+"hex": "#98e1e0"
+},
+{
+"number": 163,
+"name": "light bluish green",
+"hex": "#5fabab"
+},
+{
+"number": 164,
+"name": "moderate bluish green",
+"hex": "#297a7b"
+},
+{
+"number": 165,
+"name": "dark bluish green",
+"hex": "#154b4d"
+},
+{
+"number": 166,
+"name": "very dark bluish green",
+"hex": "#0a2d2e"
+},
+{
+"number": 167,
+"name": "vivid greenish blue",
+"hex": null
+},
+{
+"number": 168,
+"name": "brilliant greenish blue",
+"hex": "#2dbce2"
+},
+{
+"number": 169,
+"name": "strong greenish blue",
+"hex": "#1385af"
+},
+{
+"number": 170,
+"name": "deep greenish blue",
+"hex": null
+},
+{
+"number": 171,
+"name": "very light greenish blue",
+"hex": "#94d6ef"
+},
+{
+"number": 172,
+"name": "light greenish blue",
+"hex": "#65a8c3"
+},
+{
+"number": 173,
+"name": "moderate greenish blue",
+"hex": "#2a7691"
+},
+{
+"number": 174,
+"name": "dark greenish blue",
+"hex": "#134a60"
+},
+{
+"number": 175,
+"name": "very dark greenish blue",
+"hex": "#0b2c3b"
+},
+{
+"number": 176,
+"name": "vivid blue",
+"hex": "#1b5cd7"
+},
+{
+"number": 177,
+"name": "brilliant blue",
+"hex": "#419ded"
+},
+{
+"number": 178,
+"name": "strong blue",
+"hex": "#276cbd"
+},
+{
+"number": 179,
+"name": "deep blue",
+"hex": "#113074"
+},
+{
+"number": 180,
+"name": "very light blue",
+"hex": "#99c6f9"
+},
+{
+"number": 181,
+"name": "light blue",
+"hex": "#73a4dc"
+},
+{
+"number": 182,
+"name": "moderate blue",
+"hex": "#34689e"
+},
+{
+"number": 183,
+"name": "dark blue",
+"hex": "#173459"
+},
+{
+"number": 184,
+"name": "very pale blue",
+"hex": "#c2d2ec"
+},
+{
+"number": 185,
+"name": "pale blue",
+"hex": "#91a2bb"
+},
+{
+"number": 186,
+"name": "grayish blue",
+"hex": "#54687f"
+},
+{
+"number": 187,
+"name": "dark grayish blue",
+"hex": "#323f4e"
+},
+{
+"number": 188,
+"name": "blackish blue",
+"hex": "#1e2531"
+},
+{
+"number": 189,
+"name": "bluish white",
+"hex": "#e1e1f1"
+},
+{
+"number": 190,
+"name": "light bluish gray",
+"hex": "#b7b8c6"
+},
+{
+"number": 191,
+"name": "bluish gray",
+"hex": "#838793"
+},
+{
+"number": 192,
+"name": "dark bluish gray",
+"hex": "#50545f"
+},
+{
+"number": 193,
+"name": "bluish black",
+"hex": "#24272e"
+},
+{
+"number": 194,
+"name": "vivid purplish blue",
+"hex": "#4436d1"
+},
+{
+"number": 195,
+"name": "brilliant purplish blue",
+"hex": "#8088e2"
+},
+{
+"number": 196,
+"name": "strong purplish blue",
+"hex": "#5359b5"
+},
+{
+"number": 197,
+"name": "deep purplish blue",
+"hex": "#2a286f"
+},
+{
+"number": 198,
+"name": "very light purplish blue",
+"hex": "#b7c0f8"
+},
+{
+"number": 199,
+"name": "light purplish blue",
+"hex": "#8991cb"
+},
+{
+"number": 200,
+"name": "moderate purplish blue",
+"hex": "#4d4e87"
+},
+{
+"number": 201,
+"name": "dark purplish blue",
+"hex": "#222248"
+},
+{
+"number": 202,
+"name": "very pale purplish blue",
+"hex": "#c5c9f0"
+},
+{
+"number": 203,
+"name": "pale purplish blue",
+"hex": "#8e92b7"
+},
+{
+"number": 204,
+"name": "grayish purplish blue",
+"hex": "#494d71"
+},
+{
+"number": 205,
+"name": "vivid violet",
+"hex": "#7931d3"
+},
+{
+"number": 206,
+"name": "brilliant violet",
+"hex": "#987fdc"
+},
+{
+"number": 207,
+"name": "strong violet",
+"hex": "#61419c"
+},
+{
+"number": 208,
+"name": "deep violet",
+"hex": "#3c1668"
+},
+{
+"number": 209,
+"name": "very light violet",
+"hex": "#c9baf8"
+},
+{
+"number": 210,
+"name": "light violet",
+"hex": "#9b8cca"
+},
+{
+"number": 211,
+"name": "moderate violet",
+"hex": "#5c4985"
+},
+{
+"number": 212,
+"name": "dark violet",
+"hex": "#34254d"
+},
+{
+"number": 213,
+"name": "very pale violet",
+"hex": "#d0c6ef"
+},
+{
+"number": 214,
+"name": "pale violet",
+"hex": "#9a90b5"
+},
+{
+"number": 215,
+"name": "grayish violet",
+"hex": "#584e72"
+},
+{
+"number": 216,
+"name": "vivid purple",
+"hex": "#b935d5"
+},
+{
+"number": 217,
+"name": "brilliant purple",
+"hex": "#ce8ce3"
+},
+{
+"number": 218,
+"name": "strong purple",
+"hex": "#9352a8"
+},
+{
+"number": 219,
+"name": "deep purple",
+"hex": "#652277"
+},
+{
+"number": 220,
+"name": "very deep purple",
+"hex": "#460a55"
+},
+{
+"number": 221,
+"name": "very light purple",
+"hex": "#e4b9f3"
+},
+{
+"number": 222,
+"name": "light purple",
+"hex": "#bc93cc"
+},
+{
+"number": 223,
+"name": "moderate purple",
+"hex": "#875e96"
+},
+{
+"number": 224,
+"name": "dark purple",
+"hex": "#563762"
+},
+{
+"number": 225,
+"name": "very dark purple",
+"hex": "#371b41"
+},
+{
+"number": 226,
+"name": "very pale purple",
+"hex": "#e0cbeb"
+},
+{
+"number": 227,
+"name": "pale purple",
+"hex": "#ad97b3"
+},
+{
+"number": 228,
+"name": "grayish purple",
+"hex": "#7b667e"
+},
+{
+"number": 229,
+"name": "dark grayish purple",
+"hex": "#513f51"
+},
+{
+"number": 230,
+"name": "blackish purple",
+"hex": "#2f2231"
+},
+{
+"number": 231,
+"name": "purplish white",
+"hex": "#ebdfef"
+},
+{
+"number": 232,
+"name": "light purplish gray",
+"hex": "#c3b7c6"
+},
+{
+"number": 233,
+"name": "purplish gray",
+"hex": "#8f8490"
+},
+{
+"number": 234,
+"name": "dark purplish gray",
+"hex": "#5c525e"
+},
+{
+"number": 235,
+"name": "purplish black",
+"hex": "#2b2630"
+},
+{
+"number": 236,
+"name": "vivid reddish purple",
+"hex": "#d429b9"
+},
+{
+"number": 237,
+"name": "strong reddish purple",
+"hex": "#a74994"
+},
+{
+"number": 238,
+"name": "deep reddish purple",
+"hex": "#761a6a"
+},
+{
+"number": 239,
+"name": "very deep reddish purple",
+"hex": "#4f094a"
+},
+{
+"number": 240,
+"name": "light reddish purple",
+"hex": "#bd80ae"
+},
+{
+"number": 241,
+"name": "moderate reddish purple",
+"hex": "#965888"
+},
+{
+"number": 242,
+"name": "dark reddish purple",
+"hex": "#5f3458"
+},
+{
+"number": 243,
+"name": "very dark reddish purple",
+"hex": "#3f183c"
+},
+{
+"number": 244,
+"name": "pale reddish purple",
+"hex": "#ad89a5"
+},
+{
+"number": 245,
+"name": "grayish reddish purple",
+"hex": "#86627e"
+},
+{
+"number": 246,
+"name": "brilliant purplish pink",
+"hex": "#fca1e7"
+},
+{
+"number": 247,
+"name": "strong purplish pink",
+"hex": "#f483cd"
+},
+{
+"number": 248,
+"name": "deep purplish pink",
+"hex": "#df6aac"
+},
+{
+"number": 249,
+"name": "light purplish pink",
+"hex": "#f5b2db"
+},
+{
+"number": 250,
+"name": "moderate purplish pink",
+"hex": "#de98bf"
+},
+{
+"number": 251,
+"name": "dark purplish pink",
+"hex": "#c67d9d"
+},
+{
+"number": 252,
+"name": "pale purplish pink",
+"hex": "#ebc8df"
+},
+{
+"number": 253,
+"name": "grayish purplish pink",
+"hex": "#c7a3b9"
+},
+{
+"number": 254,
+"name": "vivid purplish red",
+"hex": "#dd2388"
+},
+{
+"number": 255,
+"name": "strong purplish red",
+"hex": "#b83773"
+},
+{
+"number": 256,
+"name": "deep purplish red",
+"hex": "#881055"
+},
+{
+"number": 257,
+"name": "very deep purplish red",
+"hex": "#54063c"
+},
+{
+"number": 258,
+"name": "moderate purplish red",
+"hex": "#ab4b74"
+},
+{
+"number": 259,
+"name": "dark purplish red",
+"hex": "#6e294c"
+},
+{
+"number": 260,
+"name": "very dark purplish red",
+"hex": "#431432"
+},
+{
+"number": 261,
+"name": "light grayish purplish red",
+"hex": "#b2879b"
+},
+{
+"number": 262,
+"name": "grayish purplish red",
+"hex": "#945c73"
+},
+{
+"number": 263,
+"name": "white",
+"hex": "#e7e1e9"
+},
+{
+"number": 264,
+"name": "light gray",
+"hex": "#bdb7bf"
+},
+{
+"number": 265,
+"name": "medium gray",
+"hex": "#8a8489"
+},
+{
+"number": 266,
+"name": "dark gray",
+"hex": "#585458"
+},
+{
+"number": 267,
+"name": "black",
+"hex": "#2b292b"
+}
+]
+}

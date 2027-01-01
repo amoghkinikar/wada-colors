@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wada colormaps</title>
+<style>
+:root { --page: #dcdcd8; --ink: #1d1d1b; --soft: #55554f; --line: #b5b5ae; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) 300px; background: var(--page); color: var(--ink);
+       font: 14px/1.4 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+#stage { position: relative; min-width: 0; min-height: 0; }
+#space { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+#views { position: absolute; left: 14px; bottom: 14px; }
+#tip { position: absolute; pointer-events: none; background: #fff; padding: 6px 9px; border-radius: 5px; box-shadow: 0 1px 5px #0004; display: none; }
+#tip i, li i, .bar { display: block; height: 10px; border-radius: 2px; }
+#tip i { width: 150px; margin-top: 4px; }
+aside { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; padding: 14px 14px 0; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+button, select { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 5px; padding: 3px 8px; cursor: pointer; }
+select { flex: 1; background: var(--page); min-width: 0; }
+button:disabled { opacity: .4; cursor: default; }
+button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); }
+:focus-visible { outline: 2px solid #1f5fbf; outline-offset: 1px; }
+#modes button { flex: 1; }
+#explore { display: contents; }
+#edit { overflow: hidden auto; display: flex; flex-direction: column; gap: 12px; padding: 0 6px 14px; min-height: 0; }
+#edit > * { flex-shrink: 0; }
+ul { list-style: none; margin: 0; padding: 0 2px 14px; overflow-y: auto; flex: 1; border-top: 1px solid var(--line); }
+li { display: flex; margin-top: 3px; gap: 2px; }
+li button { border-color: transparent; padding: 5px 6px; }
+li button:first-child { flex: 1; text-align: left; min-width: 0; }
+li button:last-child { color: var(--soft); }
+li button:last-child:hover { border-color: var(--line); }
+li i { margin-top: 3px; }
+#picture { width: 100%; display: block; border-radius: 3px; }
+#ramp { height: 24px; position: relative; cursor: copy; }
+#ramp b { position: absolute; top: -3px; width: 9px; height: 30px; margin-left: -5px; border: 2px solid #fff; outline: 1px solid #0008; border-radius: 3px; pointer-events: none; }
+#ramp b.on { outline: 2px solid #000; }
+.blind { height: 9px; }
+.sliders { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 10px; align-items: center; }
+h2 { font-size: 14px; margin: 0; grid-column: 1 / -1; }
+input[type=range] { width: 100%; margin: 0; accent-color: var(--ink); }
+#verdict { margin: 0; padding: 0; }
+#verdict.bad { color: #9c1c12; }
+@media (max-width: 720px) { body { grid-template-columns: 1fr; grid-template-rows: 52dvh minmax(0, 1fr); } aside { border-left: 0; border-top: 1px solid var(--line); }
+  #picture { height: 100px; object-fit: cover; } }
+</style>
+</head>
+<body>
+<main id="stage"><canvas id="space" aria-label="Colormaps as paths in the color space OKLab"></canvas>
+<div id="views" class="row"><button id="side">Side</button><button id="top">Top</button><button id="spin">Turn</button></div>
+<div id="tip"></div></main>
+<aside>
+<div id="modes" class="row"></div>
+<div id="explore"><div id="types" class="row"></div><div id="visions" class="row"></div><ul></ul></div>
+<div id="edit" hidden>
+<div class="row"><select id="source" aria-label="Start from"></select></div>
+<canvas id="picture" width="240" height="180" aria-label="The map on a picture"></canvas>
+<div id="ramp" class="bar" title="Click to add a point"></div>
+<div class="bar blind" id="deutan" title="With green blindness"></div>
+<div class="bar blind" id="protan" title="With red blindness"></div>
+<p id="verdict"></p>
+<div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reverse">Reverse</button><button id="remove" title="Remove this point">Remove</button></div>
+<div class="row"><button id="straight" title="Lightness climbs in a straight line">Straight lightness</button><button id="closed" title="The ends meet, for angles">Loop</button><button id="soft" title="Neighboring points follow the one you drag">Soft pull</button></div>
+<div class="sliders" id="whole"><h2>Whole map</h2></div>
+<div class="sliders" id="point"><h2>Point</h2></div>
+<div class="row"><button id="python">Copy Python</button><button id="link">Copy link</button></div>
+</div>
+</aside>
+<script id="math">
+// The color math of wada: color.py, and the checks of colormaps.py. tests/test_color_space.py compares the two.
+"use strict";
+const N = 256, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), sum = x => x.reduce((a, b) => a + b, 0), mean = x => sum(x) / x.length;
+const linear = v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+const encoded = v => { v = clamp(v, 0, 1); return v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055; };
+function linearToLab([r, g, b]) {
+  const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b),
+        s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b), L = .2104542553 * l + .793617785 * m - .0040720468 * s;
+  return [L > 6 / 29 ? 1.16 * L - .16 : 24389 / 2700 * L ** 3, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
+}
+function labToLinear([S, a, b]) {
+  S = Math.max(0, S);
+  const L = S > .08 ? (S + .16) / 1.16 : Math.cbrt(S * 2700 / 24389), l = (L + .3963377774 * a + .2158037573 * b) ** 3,
+        m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s];
+}
+const fits = c => c.every(v => v >= -.0006 && v <= 1.0006);
+function inside([L, a, b]) {                        // the strongest color of this lightness and hue that a screen can show, at most this one
+  L = clamp(L, 0, 1);
+  if (fits(labToLinear([L, a, b]))) return [L, a, b];
+  let low = 0, high = 1;
+  for (let i = 0; i < 14; i++) { const mid = (low + high) / 2; if (fits(labToLinear([L, a * mid, b * mid]))) low = mid; else high = mid; }
+  return [L, a * low, b * low];
+}
+const rgbToLab = c => linearToLab(c.map(linear)), labToRgb = lab => labToLinear(inside(lab)).map(encoded);
+const toHex = c => "#" + c.map(v => Math.floor(clamp(v, 0, 1) * 255 + .5).toString(16).padStart(2, "0")).join("");
+const BLIND = {deutan: [[.367322, .860646, -.227968], [.280085, .672501, .047413], [-.01182, .04294, .968881]],
+               protan: [[.152286, 1.052583, -.204868], [.114503, .786281, .099216], [-.003882, -.048116, 1.051998]]};
+const seeAs = (c, vision) => { if (vision == "normal") return c; const l = c.map(linear); return BLIND[vision].map(r => encoded(r[0] * l[0] + r[1] * l[1] + r[2] * l[2])); };
+
+const XYZ = [[41.24564, 35.75761, 18.04375], [21.26729, 71.5152, 7.2175], [1.93339, 11.9192, 95.03041]];
+const CONES = [[.401288, .650173, -.051461], [-.250268, 1.204414, .045854], [-.002079, .048952, .953127]];
+const CAM = (() => {
+  const light = 64 / Math.PI * .2, k = 1 / (5 * light + 1), n = .2;
+  const adapt = .2 * k ** 4 * 5 * light + .1 * (1 - k ** 4) ** 2 * (5 * light) ** (1 / 3), base = .725 * n ** -.2, z = 1.48 + n ** .5;
+  const white = CONES.map(r => sum(r.map((v, i) => v * sum(XYZ[i])))), degree = clamp(1 - Math.exp((-light - 42) / 92) / 3.6, 0, 1);
+  const gain = white.map(w => degree * 100 / w + 1 - degree);
+  const M = CONES.map((r, i) => [0, 1, 2].map(j => gain[i] * sum(r.map((v, q) => v * XYZ[q][j]))));
+  const respond = c => { const y = (adapt * Math.abs(c) / 100) ** .42; return Math.sign(c) * 400 * y / (y + 27.13); };
+  const w = white.map((v, i) => respond(v * gain[i])), full = (2 * w[0] + w[1] + .05 * w[2]) * base;
+  return {adapt, base, z, M, respond, full, tail: (1.64 - .29 ** n) ** .73 * adapt ** .25};
+})();
+function camOfLinear(l) {                           // CAM16-UCS: J', a', b'
+  const [r, g, b] = CAM.M.map(m => CAM.respond(m[0] * l[0] + m[1] * l[1] + m[2] * l[2]));
+  const J = 100 * (Math.max(2 * r + g + b / 20, 0) * CAM.base / CAM.full) ** (.69 * CAM.z), x = r - 12 * g / 11 + b / 11, y = (r + g - 2 * b) / 9;
+  const h = Math.atan2(y, x), t = 50000 / 13 * CAM.base * .25 * (Math.cos(h + 2) + 3.8) * Math.hypot(x, y) / (r + g + 1.05 * b + .305);
+  const s = Math.log1p(.0228 * t ** .9 * (J / 100) ** .5 * CAM.tail) / .0228;
+  return [1.7 * J / (1 + .007 * J), s * Math.cos(h), s * Math.sin(h)];
+}
+const camOfLab = lab => camOfLinear(labToLinear(inside(lab)).map(v => clamp(v, 0, 1)));
+const apart = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+const even = (n, count) => Array.from({length: count}, (_, i) => { const x = n * i / (count - 1), f = Math.floor(x); return x - f == .5 ? f + f % 2 : Math.round(x); });
+const mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+const resample = (x, count) => Array.from({length: count}, (_, i) => { const at = (x.length - 1) * i / (count - 1), k = Math.min(Math.floor(at), x.length - 2); return mix(x[k], x[k + 1], at - k); });
+
+// ---- the checks, for N colors from 0 to 1
+function extremes(L) {
+  const turns = [], unseen = .03; let way = 0, ext = L[0], at = 0, back = 0;
+  L.forEach((v, i) => { const d = v - ext;
+    if (!way) { if (Math.abs(d) > unseen) { way = Math.sign(d); ext = v; at = i; } }
+    else if (d * way > 0) { ext = v; at = i; }
+    else if (d * way < -unseen) { turns.push(at); way = -way; ext = v; at = i; }
+    else back = Math.max(back, -d * way); });
+  return turns;
+}
+const spread = L => Math.max(...L) - Math.min(...L);
+function typeOf(rgb) {
+  const lab = resample(rgb, 65).map(rgbToLab), wide = Math.max(...[0, 1, 2].map(i => spread(lab.map(c => c[i]))));
+  if (apart(lab[0], lab[64]) < .02 && wide > .1) return "cyclic";
+  if (spread(lab.map(c => c[0])) < .1 && wide > .1) return "isoluminant";
+  return middleOf(lab) == null ? "sequential" : "diverging";
+}
+function middleOf(lab) {
+  const t = extremes(lab.map(c => c[0])); if (t.length != 1 || Math.abs(t[0] / 64 - .5) >= .15) return null;
+  return Math.hypot(...lab[t[0]].slice(1)) < .12 ? t[0] / 64 : null;
+}
+function check(rgb, type = typeOf(rgb)) {           // {rule: passed}, as wada.check()
+  const out = {}, few = resample(rgb, 65).map(rgbToLab), L = few.map(c => c[0]), flat = type == "isoluminant" || type == "cyclic" && spread(L) <= .03;
+  if (type == "cyclic") {
+    out["no seam"] = apart(rgbToLab(rgb[0]), rgbToLab(rgb[rgb.length - 1])) <= .02;
+    const all = rgb.map(c => rgbToLab(c)[0]).slice(0, -1), k = all.indexOf(Math.min(...all));
+    rgb = [...rgb.slice(k, -1), ...rgb.slice(0, k + 1)];
+  }
+  const lab = rgb.map(rgbToLab), n = lab.length - 1;
+  const l = type == "cyclic" ? resample(rgb, 65).map(c => rgbToLab(c)[0]) : L, turns = extremes(l);
+  let middle = null;
+  if (flat) out["constant lightness"] = spread(L) <= .03;
+  else if (type == "cyclic") out["lightness direction"] = turns.length <= 1;
+  else {
+    out["lightness range"] = spread(L) >= .25;
+    out["lightness direction"] = type == "sequential" ? !turns.length : turns.length == 1 && Math.abs(turns[0] / 64 - .5) <= .15;
+    if (type == "diverging") { middle = turns.length == 1 ? turns[0] / 64 : .5; out["neutral middle"] = Math.hypot(...few[Math.floor(middle * 64 + .5)].slice(1)) <= .12; }
+  }
+  const ring = (x, more) => type == "cyclic" ? [...x, ...x.slice(0, more)] : x, w = Math.max(1, Math.floor(n / 16)), e = Math.max(1, Math.floor(n / 8));
+  const wide = type == "cyclic" ? ring(lab.slice(0, -1), w + 1) : lab, fast = wide.slice(w).map((c, i) => apart(c, wide[i]));
+  const steps = lab.slice(1).map((c, i) => apart(c, lab[i])), around = ring(steps, e - 1), slow = around.slice(e - 1).map((_, i) => mean(around.slice(i, i + e)));
+  out["even rate"] = mean(steps) > 0 && Math.max(...fast) <= 2 * mean(fast) && Math.min(...slow) >= .3 * mean(steps);
+  const at = even(n, 41), choices = type == "cyclic" ? Array.from({length: Math.ceil(n / 40)}, (_, s) => at.map(v => v + s > n ? v + s - n : v + s)) : [at, at.map((_, i) => n - at[40 - i])];
+  for (const vision of flat ? ["normal"] : ["normal", "deutan", "protan"]) {
+    const seen = vision == "normal" ? lab : rgb.map(c => rgbToLab(seeAs(c, vision)));
+    out[`distinct, ${vision}`] = choices.some(row => {
+      for (let i = 0; i < 41; i++) for (let j = i + 8; j < 41; j++) {
+        if (type == "cyclic" ? 40 - (j - i) < 8 : middle != null && Math.max(middle * 40 - i, j - middle * 40) < 8) continue;
+        if (apart(seen[row[i]], seen[row[j]]) < .05) return false;
+      }
+      return true; });
+  }
+  return out;
+}
+function uneven(rgb) {                              // the largest of 32 and of 85 equal parts, compared with their average
+  return Math.max(...[32, 85].map(parts => { const c = even(rgb.length - 1, parts + 1).map(i => camOfLinear(rgb[i].map(linear))), s = c.slice(1).map((v, i) => apart(v, c[i])); return Math.max(...s) / mean(s); }));
+}
+function bend(rgb) { const J = rgb.map(c => camOfLinear(c.map(linear))[0]), n = J.length - 1; return Math.max(...J.map((v, i) => Math.abs(v - J[0] - (J[n] - J[0]) * i / n))); }
+
+// ---- the map through a few points
+const FINE = 26;                                    // places between two points
+function spline(p, closed) {                        // a centripetal Catmull-Rom spline: smooth, through every point, without loops of its own
+  const n = p.length, out = [], pick = i => closed ? p[(i + n) % n] : i < 0 ? mix(p[1], p[0], 2) : i >= n ? mix(p[n - 2], p[n - 1], 2) : p[i];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const q = [-1, 0, 1, 2].map(d => pick(i + d)), t = [0]; for (let j = 1; j < 4; j++) t.push(t[j - 1] + Math.max(Math.sqrt(apart(q[j], q[j - 1])), 1e-3));
+    const blend = (a, b, ta, tb, x) => mix(a, b, (x - ta) / (tb - ta));
+    for (let k = 0; k < FINE; k++) { const x = t[1] + (t[2] - t[1]) * k / FINE, a = [0, 1, 2].map(j => blend(q[j], q[j + 1], t[j], t[j + 1], x));
+      out.push(blend(blend(a[0], a[1], t[0], t[2], x), blend(a[1], a[2], t[1], t[3], x), t[1], t[2], x)); }
+  }
+  out.push([...pick(closed ? 0 : n - 1)]); return out;
+}
+function atLightness(J, a, b, guess) {              // the color of this hue and strength whose J' is J
+  let x = guess, fx = camOfLab([x, a, b])[0] - J, y = clamp(x - fx / 110, 0, 1);
+  for (let i = 0; i < 8 && Math.abs(fx) > .01; i++) { const fy = camOfLab([y, a, b])[0] - J; if (Math.abs(fy) < .01 || fy == fx) break; const next = clamp(y - fy * (y - x) / (fy - fx), 0, 1); x = y; fx = fy; y = next; }
+  return inside([y, a, b]);
+}
+function places(path) {                             // how far along the map each color is, from 0 to 1, by the steps that are seen
+  const cam = path.map(camOfLab), walk = (x, d) => { const s = [0]; for (let i = 1; i < x.length; i++) s.push(s[i - 1] + d(x[i], x[i - 1])); return s.map(v => v / (s[s.length - 1] || 1)); };
+  const a = walk(path, apart), b = walk(cam, apart), last = path.length - 1; return a.map((v, i) => (v * .3 + b[i] * .7) * .9999 + .0001 * i / last);
+}
+function build(points, {closed = false, straight = false} = {}) {         // {lab: N colors, at: the place of each point}
+  let path = spline(points, closed).map(inside), s = places(path);
+  if (straight && !closed) {
+    const from = camOfLab(path[0])[0], to = camOfLab(path[path.length - 1])[0];
+    for (let i = 0; i < 6; i++) { path = path.map((c, k) => atLightness(from + (to - from) * s[k], c[1], c[2], c[0])); s = places(path); }
+  }
+  const lab = []; let k = 0;
+  for (let i = 0; i < N; i++) { const x = i / (N - 1); while (k < s.length - 2 && s[k + 1] < x) k++; lab.push(inside(mix(path[k], path[k + 1], clamp((x - s[k]) / (s[k + 1] - s[k]), 0, 1)))); }
+  if (straight && !closed) { const from = camOfLab(lab[0])[0], to = camOfLab(lab[N - 1])[0]; lab.forEach((c, i) => { if (i && i < N - 1) lab[i] = atLightness(from + (to - from) * i / (N - 1), c[1], c[2], c[0]); }); }
+  return {lab, at: points.map((_, i) => s[i * FINE])};
+}
+function fit(lab, closed) {                         // the fewest points whose spline is close to a map
+  const n = lab.length - 1, near = path => lab.map(c => Math.min(...path.map(p => apart(p, c))));
+  let picks = closed ? [0, 1, 2, 3].map(i => Math.round(n * i / 4)) : [0, Math.round(n / 2), n];
+  while (picks.length < 9) {
+    const off = near(spline(picks.map(i => lab[i]), closed)), worst = off.map((v, i) => picks.some(p => Math.abs(p - i) < 4) || closed && i > n - 4 ? 0 : v), k = worst.indexOf(Math.max(...worst));
+    if (Math.max(...worst) < .012) break; picks = [...picks, k].sort((a, b) => a - b);
+  }
+  return picks.map(i => [...lab[i]]);
+}
+</script>
+<script>
+"use strict";
+const MAPS = /*DATA*/, PHOTO = "/*PHOTO*/";
+const TYPES = {sequential: "One way", diverging: "Two-sided", cyclic: "Cyclic", isoluminant: "One lightness"};
+const VISIONS = {normal: "Typical", deutan: "Green blind", protan: "Red blind"};
+const $ = id => document.getElementById(id), canvas = $("space"), ctx = canvas.getContext("2d"), tip = $("tip"), list = document.querySelector("ul");
+const make = (tag, text, props = {}) => Object.assign(document.createElement(tag), {textContent: text}, props);
+const press = (b, on) => b.setAttribute("aria-pressed", !!on);
+let yaw = .6, pitch = .32, zoom = 1, mode = "explore", type = "sequential", vision = "normal", picked = new Set(), latest = null, hover = null, spin = false, paths = [], dirty = true;
+const redraw = () => { dirty = true; };
+const labOf = (m, view = "normal") => Array.from({length: 64}, (_, i) => m.lab[view].slice(3 * i, 3 * i + 3).map(v => v / 1e4));
+const hexes = text => text.match(/.{6}/g).map(h => "#" + h), gradient = colors => `linear-gradient(90deg, ${colors.filter((_, i) => i % 3 == 0 || i == colors.length - 1)})`;
+
+// ---- looking at the maps
+function choices(box, options, get, set) {
+  const buttons = Object.entries(options).map(([key, label]) => { const b = make("button", label, {onclick: () => set(key)}); b.dataset.key = key; return b; });
+  box.append(...buttons); return () => buttons.forEach(b => press(b, b.dataset.key == get()));
+}
+function load() {
+  const maps = MAPS.filter(m => m.type == type);
+  paths = maps.map(m => { const c = hexes(m[vision]); return {name: m.name, points: labOf(m, vision).map((lab, i) => ({hex: c[i], lab}))}; });
+  list.replaceChildren(...maps.map(m => {
+    const li = make("li", ""), b = make("button", m.name), i = make("i", ""); i.style.background = gradient(hexes(m[vision])); b.append(i); press(b, picked.has(m.name));
+    b.onclick = () => { picked.has(m.name) ? picked.delete(m.name) : picked.add(m.name); latest = [...picked].pop() || null; press(b, picked.has(m.name)); redraw(); };
+    b.onpointerenter = () => { hover = m.name; redraw(); }; b.onpointerleave = () => { hover = null; redraw(); };
+    li.append(b, make("button", "Edit", {ariaLabel: "Edit " + m.name, onclick: () => { start(m.name); setMode("edit"); }})); return li;
+  }));
+  showTypes(); showVisions(); redraw();
+}
+const showTypes = choices($("types"), TYPES, () => type, key => { type = key; picked.clear(); latest = null; load(); });
+const showVisions = choices($("visions"), VISIONS, () => vision, key => { vision = key; load(); });
+const showModes = choices($("modes"), {explore: "Explore", edit: "Make"}, () => mode, key => { if (key == "edit" && mode != key && (!map || latest && latest != map.from)) start(latest || ""); setMode(key); });
+function setMode(key) {
+  mode = key; hover = null; if (key == "edit") latest = null;          // a map that is selected from now on is opened next
+  tip.style.display = "none"; $("explore").hidden = key != "explore"; $("edit").hidden = key != "edit"; showModes();
+  if (key == "edit") { setSpin(false); if (pitch < .5) pitch = .75; update(); } redraw();
+}
+
+// ---- making a map
+const NEW = [[.2, .02, -.09], [.45, -.06, -.06], [.7, -.05, .07], [.93, .02, .07]];
+let map = null, result = null, ghost = null, chosen = -1, past = [], future = [];
+const keep = () => JSON.stringify(map);
+function start(name) {
+  const m = MAPS.find(m => m.name == name), lab = m && labOf(m); if (map) past.push(keep()); future = [];
+  map = {points: m ? fit(lab, m.type == "cyclic") : NEW.map(p => [...p]), closed: !!m && m.type == "cyclic", straight: !m || m.type == "sequential", from: m ? name : ""};
+  chosen = -1; update();
+}
+function change(edit) { const before = keep(); edit(); if (keep() != before) { past.push(before); future = []; } update(); }
+function step(from, to) { if (!from.length) return; to.push(keep()); map = JSON.parse(from.pop()); chosen = Math.min(chosen, map.points.length - 1); update(); }
+function update() {
+  if (!map) return;
+  result = build(map.points, map); const rgb = result.rgb = result.lab.map(labToRgb); result.hex = rgb.map(toHex);
+  if (map.straight && !map.closed) map.points.forEach((p, i) => { if (i && i < map.points.length - 1) p[0] = onPath(i)[0]; });
+  ghost = map.from ? labOf(MAPS.find(m => m.name == map.from)) : null; $("source").value = map.from;
+  $("ramp").style.background = gradient(result.hex);
+  $("ramp").replaceChildren(...result.at.map((x, i) => { const b = make("b", "", {className: i == chosen ? "on" : ""}); b.style.left = x * 100 + "%"; b.style.background = result.hex[Math.round(x * (N - 1))]; return b; }));
+  for (const v of ["deutan", "protan"]) $(v).style.background = gradient(rgb.map(c => toHex(seeAs(c, v))));
+  press($("straight"), map.straight && !map.closed); press($("closed"), map.closed); press($("soft"), map.soft); $("straight").disabled = map.closed;
+  $("undo").disabled = !past.length; $("redo").disabled = !future.length; $("remove").disabled = chosen < 0 || map.points.length <= (map.closed ? 3 : 2);
+  $("point").hidden = chosen < 0; if (chosen >= 0) showPoint();
+  judge(); paint(); redraw();
+}
+const onPath = i => { const x = result.at[i] * (N - 1), k = Math.min(Math.floor(x), N - 2); return mix(result.lab[k], result.lab[k + 1], x - k); };
+const WORDS = {"no seam": "the ends do not meet", "constant lightness": "lightness varies", "lightness range": "too little lightness range", "lightness direction": "lightness goes up and down",
+  "neutral middle": "the middle has too much color", "even rate": "steps are uneven", "distinct, normal": "some colors look alike", "distinct, deutan": "colors look alike with green blindness", "distinct, protan": "colors look alike with red blindness"};
+function judge() {
+  const bytes = result.rgb.map(c => c.map(v => Math.floor(v * 255 + .5) / 255)), type = map.closed ? "cyclic" : typeOf(bytes), report = check(bytes, type), bad = Object.keys(report).filter(k => !report[k]);
+  $("verdict").textContent = bad.length ? "✗ " + bad.map(k => WORDS[k]).join(", ") : "✓ Passes wada’s checks" + ("constant lightness" in report ? ", but not for color-blind readers" : "");
+  $("verdict").className = bad.length ? "bad" : "";
+}
+const pollen = new Image(), W = 240, H = 180, grey = new Float32Array(W * H), phase = new Float32Array(W * H); let ready = false;
+pollen.onload = () => { const c = Object.assign(document.createElement("canvas"), {width: W, height: H}), g = c.getContext("2d"); g.drawImage(pollen, 0, 0, W, H); g.getImageData(0, 0, W, H).data.forEach((v, i) => { if (i % 4 == 0) grey[i / 4] = v / 255; }); ready = true; paint(); };
+pollen.src = PHOTO;
+for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = (i - W / 2) / 60, y = (H / 2 - j) / 60, t = (Math.atan2(y - .3, x - .75) - Math.atan2(y + .2, x + .75) + 1.4 * x) / (2 * Math.PI); phase[j * W + i] = t - Math.floor(t); }
+function paint() {
+  if (!result || !ready) return; const g = $("picture").getContext("2d"), image = g.createImageData(W, H), values = map.closed ? phase : grey, c = result.rgb.map(c => c.map(v => v * 255 + .5));
+  for (let i = 0; i < values.length; i++) { const v = c[Math.round(values[i] * (N - 1))]; image.data[4 * i] = v[0]; image.data[4 * i + 1] = v[1]; image.data[4 * i + 2] = v[2]; image.data[4 * i + 3] = 255; }
+  g.putImageData(image, 0, 0);
+}
+function insert(place) {                            // a new point on the path
+  const x = clamp(place, 0, 1) * (N - 1), k = Math.min(Math.floor(x), N - 2); let i = result.at.findIndex(a => a > place); if (i < 0) i = map.points.length; if (!map.closed) i = clamp(i, 1, map.points.length - 1);
+  map.points.splice(i, 0, mix(result.lab[k], result.lab[k + 1], x - k)); chosen = i;
+}
+function move(at, by, before) {                     // the chosen point, and with "Soft pull" those around it
+  const inner = map.straight && !map.closed, last = before.length - 1;
+  before.forEach((p, i) => {
+    let far = Math.abs(at[i] - at[chosen]); if (map.closed) far = Math.min(far, 1 - far);
+    const w = i == chosen ? 1 : map.soft ? Math.exp(-.5 * (far / .18) ** 2) : 0, lift = inner && i && i < last ? 0 : by[0] * w;
+    map.points[i] = inside([p[0] + lift, p[1] + by[1] * w, p[2] + by[2] * w]);
+  });
+}
+$("ramp").onclick = e => { const box = $("ramp").getBoundingClientRect(), x = (e.clientX - box.left) / box.width, near = result.at.findIndex(a => Math.abs(a - x) * box.width < 9); if (near >= 0) { chosen = near; update(); } else change(() => insert(x)); };
+$("undo").onclick = () => step(past, future); $("redo").onclick = () => step(future, past);
+$("reverse").onclick = () => change(() => { map.points.reverse(); if (chosen >= 0) chosen = map.points.length - 1 - chosen; });
+$("remove").onclick = () => { if (!$("remove").disabled) change(() => { map.points.splice(chosen, 1); chosen = -1; }); };
+for (const key of ["straight", "closed", "soft"]) $(key).onclick = () => change(() => { map[key] = !map[key]; });
+$("source").append(make("option", "New map", {value: ""}), ...Object.entries(TYPES).map(([t, label]) => { const g = make("optgroup", "", {label}); g.append(...MAPS.filter(m => m.type == t).map(m => make("option", m.name, {value: m.name}))); return g; }));
+$("source").onchange = e => start(e.target.value);
+
+function slider(box, label, min, max, value, act, spring) {        // act(value, the points before); a spring goes back to its middle
+  const input = make("input", "", {type: "range", min, max, step: "any", ariaLabel: label}); input.value = value; let before = null, first = null;
+  input.oninput = () => { if (!before) { first = keep(); before = JSON.parse(first).points; } act(+input.value, before); update(); };
+  input.onchange = () => { if (before && keep() != first) { past.push(first); future = []; } before = null; if (spring) input.value = value; update(); };
+  $(box).append(make("span", label), input); return input;
+}
+const polar = p => [Math.hypot(p[1], p[2]), Math.atan2(p[2], p[1])], color = (L, C, h) => inside([L, C * Math.cos(h), C * Math.sin(h)]);
+const each = f => (v, before) => { map.points = before.map(p => f(p, v, before)); };
+slider("whole", "Hue", -180, 180, 0, each((p, v) => { const [C, h] = polar(p); return color(p[0], C, h + v * Math.PI / 180); }), true);
+slider("whole", "Strength", -1, 1, 0, each((p, v) => { const [C, h] = polar(p); return color(p[0], C * (v < 0 ? 1 + v : 1 + 1.5 * v), h); }), true);
+slider("whole", "Lightness", -.4, .4, 0, each((p, v) => inside([p[0] + v, p[1], p[2]])), true);
+slider("whole", "Contrast", -1, 1, 0, each((p, v, all) => { const m = mean(all.map(q => q[0])); return inside([m + (p[0] - m) * (1 + v), p[1], p[2]]); }), true);
+const one = f => v => { const [C, h] = polar(map.points[chosen]); map.points[chosen] = f(map.points[chosen][0], C, h, v); };
+let hueKept = 0;                                    // so that a point can turn grey and get its hue back
+const pointHue = slider("point", "Hue", 0, 360, 0, one((L, C, h, v) => { hueKept = v; return color(L, C, v * Math.PI / 180); }));
+const pointStrength = slider("point", "Strength", 0, .3, 0, one((L, C, h, v) => color(L, Math.max(v, 1e-5), hueKept * Math.PI / 180)));
+const pointLight = slider("point", "Lightness", 0, 1, 0, one((L, C, h, v) => color(v, C, h)));
+function showPoint() {
+  const [C, h] = polar(map.points[chosen]); if (C > .002 && document.activeElement != pointStrength) hueKept = (h * 180 / Math.PI + 360) % 360;
+  if (document.activeElement != pointHue) pointHue.value = hueKept; if (document.activeElement != pointStrength) pointStrength.value = C; if (document.activeElement != pointLight) pointLight.value = map.points[chosen][0];
+  pointLight.disabled = map.straight && !map.closed && chosen > 0 && chosen < map.points.length - 1;
+}
+async function copy(button, text) {
+  const label = button.textContent; let done = true;
+  try { await navigator.clipboard.writeText(text); } catch { const t = make("textarea", text); document.body.append(t); t.select(); done = document.execCommand("copy"); t.remove(); }
+  button.textContent = done ? "Copied" : "Copying failed"; setTimeout(() => { button.textContent = label; }, 1200);
+}
+function python() {
+  const c = Array.from({length: 65}, (_, i) => toHex(labToRgb(resample(result.lab, 65)[i]))), rows = []; for (let i = 0; i < 65; i += 10) rows.push("    " + c.slice(i, i + 10).map(h => `"${h}"`).join(", "));
+  return `import matplotlib as mpl\nimport wada\n\nmine = mpl.colors.LinearSegmentedColormap.from_list("mine", [\n${rows.join(",\n")}])\nmpl.colormaps.register(mine, force=True)             # then cmap="mine"\nprint(wada.check(mine${map.closed ? ', "cyclic"' : ""}))\n`;
+}
+const packed = () => "#map=" + (map.closed ? "c" : map.straight ? "s" : "f") + map.points.map(p => p.map(v => Math.round(v * 1000)).join(",")).join(";");
+function unpack(text) {
+  const found = /^#map=([csf])([-\d,;]+)$/.exec(text); if (!found) return false; const points = found[2].split(";").map(p => p.split(",").map(v => +v / 1000));
+  if (points.length < (found[1] == "c" ? 3 : 2) || points.length > 60 || points.some(p => p.length != 3 || !p.every(Number.isFinite))) return false;
+  map = {points: points.map(inside), closed: found[1] == "c", straight: found[1] == "s", from: ""}; return true;
+}
+$("python").onclick = e => copy(e.target, python()); $("link").onclick = e => { const url = location.href.split("#")[0] + packed(); copy(e.target, url); };
+addEventListener("keydown", e => {
+  if (mode != "edit" || e.target.tagName == "SELECT") return; const z = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && (z == "z" || z == "y")) { e.preventDefault(); z == "y" || e.shiftKey ? step(future, past) : step(past, future); }
+  else if (e.key == "Delete" || e.key == "Backspace") { e.preventDefault(); $("remove").click(); } else if (e.key == "Escape") { chosen = -1; update(); }
+});
+
+// ---- the space
+const scale = () => Math.min(canvas.clientWidth, canvas.clientHeight) * .74 * zoom;
+function project([L, a, b]) {                       // seen from the front, without perspective
+  const k = scale(), x = a * 2.3, y = b * 2.3, z = L - .5, u = x * Math.cos(yaw) - y * Math.sin(yaw), v = x * Math.sin(yaw) + y * Math.cos(yaw);
+  return [canvas.clientWidth / 2 + u * k, canvas.clientHeight / 2 - (z * Math.cos(pitch) + v * Math.sin(pitch)) * k, v * Math.cos(pitch) - z * Math.sin(pitch)];
+}
+function unproject(dx, dy, level) {                 // a move on the screen as a move in color: in the plane of the screen, or at one lightness
+  const u = dx / scale(), up = -dy / scale(), v = level ? (Math.sin(pitch) > .25 ? up / Math.sin(pitch) : 0) : up * Math.sin(pitch);
+  return [level ? 0 : up * Math.cos(pitch), (u * Math.cos(yaw) + v * Math.sin(yaw)) / 2.3, (-u * Math.sin(yaw) + v * Math.cos(yaw)) / 2.3];
+}
+const RING = Array.from({length: 73}, (_, i) => i * 5 * Math.PI / 180);
+function draw() {
+  const r = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width != Math.round(w * r) || canvas.height != Math.round(h * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+  ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, w, h); ctx.lineCap = "round";
+  const line = (p, q, color, width) => { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); };
+  const editing = mode == "edit" && map, normal = editing || vision == "normal";
+  for (let i = 1; i < RING.length; i++) line(...[i - 1, i].map(j => project([0, .2 * Math.cos(RING[j]), .2 * Math.sin(RING[j])])), normal ? `oklch(.72 .12 ${i * 5})` : "#a9a9a2", 5);
+  const foot = project([0, 0, 0]), top = project([1, 0, 0]); line(foot, top, "#8a8a84", 1);
+  if (Math.abs(foot[1] - top[1]) > 40) { ctx.fillStyle = "#55554f"; ctx.font = "13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillText("white", top[0], top[1] - 8); ctx.fillText("black", foot[0], foot[1] + 17); }
+  if (editing) return drawEdited(line);
+  const parts = [], chosen = hover ? new Set([hover]) : picked;
+  for (const path of paths) {
+    path.flat = path.points.map(p => project(p.lab)); const on = !chosen.size || chosen.has(path.name) || picked.has(path.name);
+    for (let i = 1; i < path.flat.length; i++) parts.push({p: path.flat[i - 1], q: path.flat[i], color: path.points[i].hex, on, depth: path.flat[i][2] - (on && chosen.size ? 9 : 0)});
+  }
+  parts.sort((a, b) => b.depth - a.depth);
+  for (const s of parts) { ctx.globalAlpha = s.on ? 1 : .15; ctx.lineCap = s.on ? "round" : "butt"; line(s.p, s.q, s.color, s.on ? 6 : 4); }
+  ctx.globalAlpha = 1;
+}
+function drawEdited(line) {
+  if (ghost) { ctx.globalAlpha = .3; const g = ghost.map(project); for (let i = 1; i < g.length; i++) line(g[i - 1], g[i], "#55554f", 1.5); ctx.globalAlpha = 1; }
+  if (chosen >= 0) {                                // how strong a color can be at this lightness, and the way to grey
+    const c = onPath(chosen), rim = RING.map(h => project(inside([c[0], .4 * Math.cos(h), .4 * Math.sin(h)]))); ctx.globalAlpha = .55;
+    for (let i = 1; i < rim.length; i++) line(rim[i - 1], rim[i], "#77776f", 1.2); line(project(c), project([c[0], 0, 0]), "#77776f", 1.2); ctx.globalAlpha = 1;
+  }
+  const flat = result.flat = result.lab.map(project), order = flat.map((_, i) => i).slice(1).sort((i, j) => flat[j][2] - flat[i][2]);
+  for (const i of order) line(flat[i - 1], flat[i], result.hex[i], 9);
+  result.knots = map.points.map((_, i) => project(onPath(i)));
+  result.knots.forEach((p, i) => { ctx.beginPath(); ctx.arc(p[0], p[1], i == chosen ? 10 : 7.5, 0, 7); ctx.fillStyle = result.hex[Math.round(result.at[i] * (N - 1))]; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = "#0009"; ctx.stroke(); ctx.lineWidth = 2.4; ctx.strokeStyle = "#fff"; ctx.stroke(); });
+}
+function closest(points, x, y, reach) { let best = -1; (points || []).forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < reach) { reach = d; best = i; } }); return best; }
+function nearest(x, y) { let best = [15, null]; for (const path of paths) if (!picked.size || picked.has(path.name)) for (const [u, v] of path.flat || []) { const d = Math.hypot(u - x, v - y); if (d < best[0]) best = [d, path.name]; } return best[1]; }
+const fingers = new Map(); let drag = null;
+canvas.onpointerdown = e => {
+  fingers.set(e.pointerId, e); canvas.setPointerCapture(e.pointerId); tip.style.display = "none"; hover = null; setSpin(false);
+  if (mode != "edit" || fingers.size > 1 || e.button) return;
+  const reach = e.pointerType == "touch" ? 24 : 15, before = keep(); let i = closest(result.knots, e.offsetX, e.offsetY, reach);
+  if (i < 0) { const k = closest(result.flat, e.offsetX, e.offsetY, reach * .7); if (k >= 0) { insert(k / (N - 1)); i = chosen; } }
+  if (i >= 0) { chosen = i; update(); drag = {before, x: e.offsetX, y: e.offsetY, points: map.points.map((_, j) => onPath(j)), at: [...result.at]}; canvas.style.cursor = "move"; }
+};
+canvas.onpointerup = canvas.onpointercancel = e => {
+  fingers.delete(e.pointerId); if (!drag) return; if (keep() != drag.before) { past.push(drag.before); future = []; } drag = null; canvas.style.cursor = ""; update();
+};
+canvas.onpointermove = e => {
+  const old = fingers.get(e.pointerId);
+  if (old && fingers.size == 2) { const other = [...fingers.values()].find(f => f.pointerId != e.pointerId), d = f => Math.hypot(f.clientX - other.clientX, f.clientY - other.clientY); zoom = clamp(zoom * d(e) / (d(old) || 1), .5, 6); }
+  else if (drag) { const level = map.straight && !map.closed && chosen > 0 && chosen < map.points.length - 1, dx = e.offsetX - drag.x, dy = e.offsetY - drag.y; if (Math.hypot(dx, dy) > 2 || drag.moved) {
+      drag.moved = true; let by = unproject(dx, dy, level); move(drag.at, by, drag.points);
+      for (let i = 0; level && i < 3; i++) {        // at a new place on the map its lightness is another one, so follow the pointer
+        const now = build(map.points, map), x = now.at[chosen] * (N - 1), k = Math.min(Math.floor(x), N - 2), p = project(mix(now.lab[k], now.lab[k + 1], x - k)), more = unproject(e.offsetX - p[0], e.offsetY - p[1], level);
+        by = by.map((v, j) => v + more[j]); move(drag.at, by, drag.points);
+      }
+      update(); } }
+  else if (old) { yaw += (e.clientX - old.clientX) * .008; pitch = clamp(pitch + (e.clientY - old.clientY) * .008, 0, Math.PI / 2); }
+  if (old) fingers.set(e.pointerId, e);
+  else if (mode == "edit") canvas.style.cursor = closest(result.knots, e.offsetX, e.offsetY, 15) >= 0 ? "move" : closest(result.flat, e.offsetX, e.offsetY, 10) >= 0 ? "copy" : "";
+  else {
+    const name = hover = nearest(e.offsetX, e.offsetY); tip.style.display = name ? "block" : "none";
+    if (name) { const i = make("i", ""); i.style.background = gradient(hexes(MAPS.find(m => m.name == name)[vision])); tip.replaceChildren(name, i);
+      tip.style.left = Math.min(e.offsetX + 14, canvas.clientWidth - 180) + "px"; tip.style.top = Math.min(e.offsetY + 14, canvas.clientHeight - 55) + "px"; }
+  }
+  redraw();
+};
+canvas.onpointerleave = () => { if (!fingers.size) { hover = null; tip.style.display = "none"; redraw(); } };
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoom = clamp(zoom * Math.exp(-e.deltaY * .001), .5, 6); redraw(); }, {passive: false});
+function setSpin(on) { spin = on; press($("spin"), on); }
+$("spin").onclick = () => setSpin(!spin);
+$("side").onclick = () => { pitch = 0; zoom = 1; setSpin(false); redraw(); }; $("top").onclick = () => { pitch = Math.PI / 2; yaw = 0; zoom = 1; setSpin(false); redraw(); };
+new ResizeObserver(redraw).observe(canvas);
+setSpin(!matchMedia("(prefers-reduced-motion: reduce)").matches); load();
+const opened = () => { if (unpack(location.hash)) { chosen = -1; past = []; future = []; setMode("edit"); return true; } }; addEventListener("hashchange", opened); if (!opened()) setMode("explore");
+let last = 0;
+requestAnimationFrame(function tick(now) { if (spin) { yaw += Math.min(now - last, 50) * .00025; dirty = true; } last = now; if (dirty) { dirty = false; draw(); } requestAnimationFrame(tick); });
+</script>
+</body>
+</html>

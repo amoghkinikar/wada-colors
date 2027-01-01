@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+not_shared/
+paper.json
+
+# Experiments stay on the author's computer: they are large and hold data from other sources.
+# The exceptions are the pictures and scripts that the guides show.
+judging/
+trials/
+analysis/*
+!analysis/insert/
+!analysis/join_cyclic/
+!analysis/legend/
+usecases/

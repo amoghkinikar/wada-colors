@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wada-colors"
+dynamic = ["version"]
+description = "Choose, check and repair the colors of matplotlib figures, so that every reader can tell them apart"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "wada/data/LICENSE-dataset.md"]
+authors = [{name = "Amogh Kinikar"}]
+keywords = ["matplotlib", "color", "colormap", "palette", "color blindness", "accessibility", "visualization"]
+classifiers = [
+    "Framework :: Matplotlib",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.8"]
+
+[project.urls]
+Repository = "https://github.com/amoghkinikar/wada-colors"
+Documentation = "https://github.com/amoghkinikar/wada-colors#documentation"
+Issues = "https://github.com/amoghkinikar/wada-colors/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "wada.__version__"}
+
+[tool.setuptools]
+packages = ["wada"]
+
+[tool.setuptools.package-data]
+wada = ["data/*.json", "data/LICENSE-dataset.md", "docs/*.md", "docs/bars/*.png"]

@@ -1,0 +1,2136 @@
+{
+ "source": "xkcd color survey (Munroe 2010, https://blog.xkcd.com/2010/05/03/color-survey-results/), main survey, users with spam probability under 0.1",
+ "rule": "the middle 80% of each measure (OKLab hue, lightness, chroma) of the colors called by the word or its forms; widened to hold Wada's color of that name; the hue from answers with chroma from 0.03, none where those spread over more than 120 degrees. center: the plainest color of the word in OKLab, Wada's color of that name or the weighted median lightness and chroma at the mean hue",
+ "words": {
+  "magenta": {
+   "forms": [
+    "magenta"
+   ],
+   "answers": 34607,
+   "users": 26097,
+   "sector": [
+    323.3,
+    7.7
+   ],
+   "lightness": [
+    0.35,
+    0.642
+   ],
+   "chroma": [
+    0.144,
+    0.28
+   ],
+   "mean hue": 344.2,
+   "center": [
+    0.528,
+    0.208,
+    -0.059
+   ],
+   "his": false
+  },
+  "turquoise": {
+   "forms": [
+    "turquoise",
+    "turqoise",
+    "turquiose",
+    "turqouise",
+    "turquise"
+   ],
+   "answers": 23864,
+   "users": 18624,
+   "sector": [
+    160.5,
+    225.2
+   ],
+   "lightness": [
+    0.463,
+    0.86
+   ],
+   "chroma": [
+    0.075,
+    0.162
+   ],
+   "mean hue": 189.0,
+   "center": [
+    0.703,
+    -0.117,
+    -0.019
+   ],
+   "his": false
+  },
+  "lavender": {
+   "forms": [
+    "lavender",
+    "lavendar",
+    "lavander"
+   ],
+   "answers": 24868,
+   "users": 19108,
+   "sector": [
+    287.5,
+    336.7
+   ],
+   "lightness": [
+    0.482,
+    0.791
+   ],
+   "chroma": [
+    0.058,
+    0.215
+   ],
+   "mean hue": 311.2,
+   "center": [
+    0.639,
+    0.083,
+    -0.094
+   ],
+   "his": false
+  },
+  "tan": {
+   "forms": [
+    "tan"
+   ],
+   "answers": 17014,
+   "users": 14356,
+   "sector": [
+    53.2,
+    106.8
+   ],
+   "lightness": [
+    0.563,
+    0.875
+   ],
+   "chroma": [
+    0.054,
+    0.131
+   ],
+   "mean hue": 81.5,
+   "center": [
+    0.731,
+    0.014,
+    0.094
+   ],
+   "his": false
+  },
+  "aqua": {
+   "forms": [
+    "aqua"
+   ],
+   "answers": 17857,
+   "users": 13745,
+   "sector": [
+    159.6,
+    226.5
+   ],
+   "lightness": [
+    0.538,
+    0.879
+   ],
+   "chroma": [
+    0.079,
+    0.164
+   ],
+   "mean hue": 188.7,
+   "center": [
+    0.752,
+    -0.121,
+    -0.019
+   ],
+   "his": false
+  },
+  "mauve": {
+   "forms": [
+    "mauve",
+    "muave"
+   ],
+   "answers": 15506,
+   "users": 12993,
+   "sector": [
+    301.2,
+    23.5
+   ],
+   "lightness": [
+    0.303,
+    0.715
+   ],
+   "chroma": [
+    0.052,
+    0.19
+   ],
+   "mean hue": 345.7,
+   "center": [
+    0.518,
+    0.103,
+    -0.026
+   ],
+   "his": false
+  },
+  "maroon": {
+   "forms": [
+    "maroon"
+   ],
+   "answers": 12435,
+   "users": 11044,
+   "sector": [
+    349.4,
+    29.5
+   ],
+   "lightness": [
+    0.146,
+    0.438
+   ],
+   "chroma": [
+    0.074,
+    0.17
+   ],
+   "mean hue": 10.4,
+   "center": [
+    0.285,
+    0.119,
+    0.022
+   ],
+   "his": false
+  },
+  "salmon": {
+   "forms": [
+    "salmon"
+   ],
+   "answers": 11339,
+   "users": 10079,
+   "sector": [
+    9.1,
+    47.4
+   ],
+   "lightness": [
+    0.568,
+    0.783
+   ],
+   "chroma": [
+    0.085,
+    0.191
+   ],
+   "mean hue": 27.5,
+   "center": [
+    0.665,
+    0.123,
+    0.064
+   ],
+   "his": false
+  },
+  "beige": {
+   "forms": [
+    "beige"
+   ],
+   "answers": 10362,
+   "users": 9258,
+   "sector": [
+    55.6,
+    114.3
+   ],
+   "lightness": [
+    0.632,
+    0.934
+   ],
+   "chroma": [
+    0.04,
+    0.122
+   ],
+   "mean hue": 88.1,
+   "center": [
+    0.806,
+    0.003,
+    0.08
+   ],
+   "his": false
+  },
+  "lilac": {
+   "forms": [
+    "lilac"
+   ],
+   "answers": 12007,
+   "users": 9251,
+   "sector": [
+    289.2,
+    336.1
+   ],
+   "lightness": [
+    0.485,
+    0.804
+   ],
+   "chroma": [
+    0.053,
+    0.223
+   ],
+   "mean hue": 311.9,
+   "center": [
+    0.628,
+    0.078,
+    -0.039
+   ],
+   "his": true
+  },
+  "peach": {
+   "forms": [
+    "peach"
+   ],
+   "answers": 9010,
+   "users": 8159,
+   "sector": [
+    28.1,
+    82.0
+   ],
+   "lightness": [
+    0.652,
+    0.876
+   ],
+   "chroma": [
+    0.066,
+    0.157
+   ],
+   "mean hue": 52.9,
+   "center": [
+    0.764,
+    0.067,
+    0.089
+   ],
+   "his": false
+  },
+  "fuchsia": {
+   "forms": [
+    "fuchsia",
+    "fuschia",
+    "fuscia",
+    "fushia"
+   ],
+   "answers": 18728,
+   "users": 14597,
+   "sector": [
+    321.0,
+    5.2
+   ],
+   "lightness": [
+    0.414,
+    0.659
+   ],
+   "chroma": [
+    0.148,
+    0.28
+   ],
+   "mean hue": 341.1,
+   "center": [
+    0.554,
+    0.211,
+    -0.072
+   ],
+   "his": false
+  },
+  "periwinkle": {
+   "forms": [
+    "periwinkle",
+    "perriwinkle"
+   ],
+   "answers": 9822,
+   "users": 8104,
+   "sector": [
+    262.0,
+    304.4
+   ],
+   "lightness": [
+    0.446,
+    0.769
+   ],
+   "chroma": [
+    0.06,
+    0.214
+   ],
+   "mean hue": 282.5,
+   "center": [
+    0.6,
+    0.029,
+    -0.13
+   ],
+   "his": false
+  },
+  "lime": {
+   "forms": [
+    "lime",
+    "lime green"
+   ],
+   "answers": 35638,
+   "users": 26952,
+   "sector": [
+    121.7,
+    143.9
+   ],
+   "lightness": [
+    0.702,
+    0.9
+   ],
+   "chroma": [
+    0.153,
+    0.271
+   ],
+   "mean hue": 133.8,
+   "center": [
+    0.828,
+    -0.147,
+    0.153
+   ],
+   "his": false
+  },
+  "indigo": {
+   "forms": [
+    "indigo"
+   ],
+   "answers": 8653,
+   "users": 7278,
+   "sector": [
+    272.3,
+    309.4
+   ],
+   "lightness": [
+    0.152,
+    0.514
+   ],
+   "chroma": [
+    0.079,
+    0.256
+   ],
+   "mean hue": 289.7,
+   "center": [
+    0.343,
+    0.055,
+    -0.152
+   ],
+   "his": false
+  },
+  "mustard": {
+   "forms": [
+    "mustard",
+    "mustard yellow"
+   ],
+   "answers": 9344,
+   "users": 8255,
+   "sector": [
+    80.5,
+    112.4
+   ],
+   "lightness": [
+    0.587,
+    0.854
+   ],
+   "chroma": [
+    0.118,
+    0.173
+   ],
+   "mean hue": 97.3,
+   "center": [
+    0.747,
+    -0.019,
+    0.145
+   ],
+   "his": false
+  },
+  "rose": {
+   "forms": [
+    "rose"
+   ],
+   "answers": 6711,
+   "users": 5733,
+   "sector": [
+    342.5,
+    28.1
+   ],
+   "lightness": [
+    0.466,
+    0.772
+   ],
+   "chroma": [
+    0.074,
+    0.207
+   ],
+   "mean hue": 7.2,
+   "center": [
+    0.613,
+    0.135,
+    0.017
+   ],
+   "his": false
+  },
+  "aquamarine": {
+   "forms": [
+    "aquamarine"
+   ],
+   "answers": 6356,
+   "users": 5269,
+   "sector": [
+    157.2,
+    227.6
+   ],
+   "lightness": [
+    0.452,
+    0.868
+   ],
+   "chroma": [
+    0.075,
+    0.169
+   ],
+   "mean hue": 187.0,
+   "center": [
+    0.733,
+    -0.12,
+    -0.015
+   ],
+   "his": false
+  },
+  "navy": {
+   "forms": [
+    "navy",
+    "navy blue"
+   ],
+   "answers": 16511,
+   "users": 14487,
+   "sector": [
+    243.4,
+    290.8
+   ],
+   "lightness": [
+    0.065,
+    0.341
+   ],
+   "chroma": [
+    0.047,
+    0.163
+   ],
+   "mean hue": 268.4,
+   "center": [
+    0.178,
+    -0.003,
+    -0.095
+   ],
+   "his": false
+  },
+  "gold": {
+   "forms": [
+    "gold"
+   ],
+   "answers": 4701,
+   "users": 4110,
+   "sector": [
+    75.4,
+    108.4
+   ],
+   "lightness": [
+    0.549,
+    0.85
+   ],
+   "chroma": [
+    0.11,
+    0.169
+   ],
+   "mean hue": 92.6,
+   "center": [
+    0.735,
+    -0.006,
+    0.143
+   ],
+   "his": false
+  },
+  "plum": {
+   "forms": [
+    "plum"
+   ],
+   "answers": 4828,
+   "users": 4145,
+   "sector": [
+    308.0,
+    4.0
+   ],
+   "lightness": [
+    0.14,
+    0.475
+   ],
+   "chroma": [
+    0.058,
+    0.167
+   ],
+   "mean hue": 337.9,
+   "center": [
+    0.297,
+    0.102,
+    -0.041
+   ],
+   "his": false
+  },
+  "burgundy": {
+   "forms": [
+    "burgundy",
+    "burgandy"
+   ],
+   "answers": 4820,
+   "users": 4408,
+   "sector": [
+    349.2,
+    30.2
+   ],
+   "lightness": [
+    0.149,
+    0.428
+   ],
+   "chroma": [
+    0.074,
+    0.168
+   ],
+   "mean hue": 10.4,
+   "center": [
+    0.282,
+    0.117,
+    0.021
+   ],
+   "his": false
+  },
+  "khaki": {
+   "forms": [
+    "khaki"
+   ],
+   "answers": 3698,
+   "users": 3319,
+   "sector": [
+    77.8,
+    125.3
+   ],
+   "lightness": [
+    0.378,
+    0.849
+   ],
+   "chroma": [
+    0.051,
+    0.133
+   ],
+   "mean hue": 105.3,
+   "center": [
+    0.61,
+    0.025,
+    0.12
+   ],
+   "his": true
+  },
+  "taupe": {
+   "forms": [
+    "taupe"
+   ],
+   "answers": 3357,
+   "users": 3069,
+   "sector": [
+    21.8,
+    115.8
+   ],
+   "lightness": [
+    0.426,
+    0.838
+   ],
+   "chroma": [
+    0.032,
+    0.113
+   ],
+   "mean hue": 76.4,
+   "center": [
+    0.644,
+    0.015,
+    0.064
+   ],
+   "his": false
+  },
+  "chartreuse": {
+   "forms": [
+    "chartreuse",
+    "chartruse"
+   ],
+   "answers": 4393,
+   "users": 3612,
+   "sector": [
+    104.5,
+    138.6
+   ],
+   "lightness": [
+    0.573,
+    0.902
+   ],
+   "chroma": [
+    0.122,
+    0.231
+   ],
+   "mean hue": 121.2,
+   "center": [
+    0.791,
+    -0.093,
+    0.152
+   ],
+   "his": false
+  },
+  "mint": {
+   "forms": [
+    "mint",
+    "mint green"
+   ],
+   "answers": 8964,
+   "users": 6923,
+   "sector": [
+    135.5,
+    165.1
+   ],
+   "lightness": [
+    0.69,
+    0.91
+   ],
+   "chroma": [
+    0.073,
+    0.204
+   ],
+   "mean hue": 150.2,
+   "center": [
+    0.83,
+    -0.119,
+    0.068
+   ],
+   "his": false
+  },
+  "sand": {
+   "forms": [
+    "sand"
+   ],
+   "answers": 2909,
+   "users": 2673,
+   "sector": [
+    67.2,
+    111.3
+   ],
+   "lightness": [
+    0.627,
+    0.905
+   ],
+   "chroma": [
+    0.058,
+    0.142
+   ],
+   "mean hue": 90.7,
+   "center": [
+    0.786,
+    -0.001,
+    0.103
+   ],
+   "his": false
+  },
+  "seafoam": {
+   "forms": [
+    "seafoam",
+    "seafoam green"
+   ],
+   "answers": 7817,
+   "users": 6142,
+   "sector": [
+    140.3,
+    175.4
+   ],
+   "lightness": [
+    0.649,
+    0.909
+   ],
+   "chroma": [
+    0.067,
+    0.194
+   ],
+   "mean hue": 156.8,
+   "center": [
+    0.813,
+    -0.115,
+    0.049
+   ],
+   "his": false
+  },
+  "goldenrod": {
+   "forms": [
+    "goldenrod"
+   ],
+   "answers": 2743,
+   "users": 2505,
+   "sector": [
+    77.9,
+    107.2
+   ],
+   "lightness": [
+    0.647,
+    0.879
+   ],
+   "chroma": [
+    0.121,
+    0.171
+   ],
+   "mean hue": 91.9,
+   "center": [
+    0.749,
+    -0.005,
+    0.16
+   ],
+   "his": false
+  },
+  "slate": {
+   "forms": [
+    "slate"
+   ],
+   "answers": 2638,
+   "users": 2354,
+   "sector": [
+    161.2,
+    277.1
+   ],
+   "lightness": [
+    0.257,
+    0.719
+   ],
+   "chroma": [
+    0.02,
+    0.079
+   ],
+   "mean hue": 228.9,
+   "center": [
+    0.488,
+    -0.028,
+    -0.032
+   ],
+   "his": false
+  },
+  "rust": {
+   "forms": [
+    "rust"
+   ],
+   "answers": 2506,
+   "users": 2302,
+   "sector": [
+    22.1,
+    54.0
+   ],
+   "lightness": [
+    0.295,
+    0.585
+   ],
+   "chroma": [
+    0.089,
+    0.171
+   ],
+   "mean hue": 37.2,
+   "center": [
+    0.449,
+    0.106,
+    0.08
+   ],
+   "his": false
+  },
+  "cerulean": {
+   "forms": [
+    "cerulean"
+   ],
+   "answers": 2873,
+   "users": 2473,
+   "sector": [
+    206.1,
+    276.0
+   ],
+   "lightness": [
+    0.314,
+    0.698
+   ],
+   "chroma": [
+    0.085,
+    0.248
+   ],
+   "mean hue": 249.2,
+   "center": [
+    0.485,
+    -0.052,
+    -0.136
+   ],
+   "his": false
+  },
+  "ochre": {
+   "forms": [
+    "ochre"
+   ],
+   "answers": 2410,
+   "users": 2173,
+   "sector": [
+    33.3,
+    106.1
+   ],
+   "lightness": [
+    0.389,
+    0.781
+   ],
+   "chroma": [
+    0.083,
+    0.161
+   ],
+   "mean hue": 74.3,
+   "center": [
+    0.61,
+    0.035,
+    0.126
+   ],
+   "his": false
+  },
+  "crimson": {
+   "forms": [
+    "crimson"
+   ],
+   "answers": 2359,
+   "users": 2166,
+   "sector": [
+    3.2,
+    30.5
+   ],
+   "lightness": [
+    0.227,
+    0.512
+   ],
+   "chroma": [
+    0.11,
+    0.212
+   ],
+   "mean hue": 19.0,
+   "center": [
+    0.371,
+    0.155,
+    0.053
+   ],
+   "his": false
+  },
+  "eggplant": {
+   "forms": [
+    "eggplant"
+   ],
+   "answers": 2072,
+   "users": 1850,
+   "sector": [
+    303.5,
+    1.3
+   ],
+   "lightness": [
+    0.096,
+    0.427
+   ],
+   "chroma": [
+    0.048,
+    0.153
+   ],
+   "mean hue": 332.1,
+   "center": [
+    0.239,
+    0.083,
+    -0.044
+   ],
+   "his": false
+  },
+  "sage": {
+   "forms": [
+    "sage",
+    "sage green"
+   ],
+   "answers": 3240,
+   "users": 2683,
+   "sector": [
+    118.5,
+    158.2
+   ],
+   "lightness": [
+    0.46,
+    0.844
+   ],
+   "chroma": [
+    0.051,
+    0.144
+   ],
+   "mean hue": 136.9,
+   "center": [
+    0.677,
+    -0.068,
+    0.063
+   ],
+   "his": false
+  },
+  "brick": {
+   "forms": [
+    "brick",
+    "brick red"
+   ],
+   "answers": 5921,
+   "users": 5359,
+   "sector": [
+    14.9,
+    39.1
+   ],
+   "lightness": [
+    0.241,
+    0.576
+   ],
+   "chroma": [
+    0.091,
+    0.192
+   ],
+   "mean hue": 27.3,
+   "center": [
+    0.409,
+    0.123,
+    0.063
+   ],
+   "his": false
+  },
+  "cream": {
+   "forms": [
+    "cream"
+   ],
+   "answers": 1505,
+   "users": 1429,
+   "sector": [
+    74.8,
+    120.6
+   ],
+   "lightness": [
+    0.835,
+    0.967
+   ],
+   "chroma": [
+    0.035,
+    0.126
+   ],
+   "mean hue": 100.5,
+   "center": [
+    0.935,
+    -0.015,
+    0.079
+   ],
+   "his": false
+  },
+  "coral": {
+   "forms": [
+    "coral"
+   ],
+   "answers": 1762,
+   "users": 1602,
+   "sector": [
+    13.0,
+    48.0
+   ],
+   "lightness": [
+    0.552,
+    0.762
+   ],
+   "chroma": [
+    0.103,
+    0.212
+   ],
+   "mean hue": 28.3,
+   "center": [
+    0.639,
+    0.139,
+    0.075
+   ],
+   "his": false
+  },
+  "grape": {
+   "forms": [
+    "grape"
+   ],
+   "answers": 1581,
+   "users": 1377,
+   "sector": [
+    293.5,
+    356.8
+   ],
+   "lightness": [
+    0.167,
+    0.51
+   ],
+   "chroma": [
+    0.063,
+    0.216
+   ],
+   "mean hue": 325.6,
+   "center": [
+    0.355,
+    0.101,
+    -0.069
+   ],
+   "his": false
+  },
+  "azure": {
+   "forms": [
+    "azure"
+   ],
+   "answers": 1554,
+   "users": 1312,
+   "sector": [
+    197.4,
+    274.8
+   ],
+   "lightness": [
+    0.393,
+    0.8
+   ],
+   "chroma": [
+    0.083,
+    0.213
+   ],
+   "mean hue": 241.6,
+   "center": [
+    0.595,
+    -0.067,
+    -0.124
+   ],
+   "his": false
+  },
+  "wine": {
+   "forms": [
+    "wine"
+   ],
+   "answers": 1189,
+   "users": 1087,
+   "sector": [
+    341.7,
+    20.6
+   ],
+   "lightness": [
+    0.185,
+    0.456
+   ],
+   "chroma": [
+    0.081,
+    0.175
+   ],
+   "mean hue": 1.6,
+   "center": [
+    0.308,
+    0.128,
+    0.004
+   ],
+   "his": false
+  },
+  "cobalt": {
+   "forms": [
+    "cobalt"
+   ],
+   "answers": 1307,
+   "users": 1138,
+   "sector": [
+    216.3,
+    283.7
+   ],
+   "lightness": [
+    0.198,
+    0.572
+   ],
+   "chroma": [
+    0.048,
+    0.236
+   ],
+   "mean hue": 258.8,
+   "center": [
+    0.373,
+    -0.022,
+    -0.114
+   ],
+   "his": false
+  },
+  "moss": {
+   "forms": [
+    "moss",
+    "moss green"
+   ],
+   "answers": 3125,
+   "users": 2721,
+   "sector": [
+    115.0,
+    155.4
+   ],
+   "lightness": [
+    0.307,
+    0.766
+   ],
+   "chroma": [
+    0.058,
+    0.158
+   ],
+   "mean hue": 134.0,
+   "center": [
+    0.556,
+    -0.072,
+    0.075
+   ],
+   "his": false
+  },
+  "terracotta": {
+   "forms": [
+    "terracotta"
+   ],
+   "answers": 1003,
+   "users": 899,
+   "sector": [
+    23.6,
+    57.2
+   ],
+   "lightness": [
+    0.39,
+    0.666
+   ],
+   "chroma": [
+    0.092,
+    0.17
+   ],
+   "mean hue": 39.3,
+   "center": [
+    0.542,
+    0.102,
+    0.084
+   ],
+   "his": false
+  },
+  "sienna": {
+   "forms": [
+    "sienna"
+   ],
+   "answers": 973,
+   "users": 908,
+   "sector": [
+    30.4,
+    83.9
+   ],
+   "lightness": [
+    0.262,
+    0.648
+   ],
+   "chroma": [
+    0.062,
+    0.156
+   ],
+   "mean hue": 53.5,
+   "center": [
+    0.484,
+    0.071,
+    0.096
+   ],
+   "his": false
+  },
+  "scarlet": {
+   "forms": [
+    "scarlet"
+   ],
+   "answers": 948,
+   "users": 876,
+   "sector": [
+    5.3,
+    31.4
+   ],
+   "lightness": [
+    0.286,
+    0.563
+   ],
+   "chroma": [
+    0.126,
+    0.232
+   ],
+   "mean hue": 20.7,
+   "center": [
+    0.414,
+    0.146,
+    0.065
+   ],
+   "his": true
+  },
+  "chocolate": {
+   "forms": [
+    "chocolate"
+   ],
+   "answers": 898,
+   "users": 860,
+   "sector": [
+    13.2,
+    76.5
+   ],
+   "lightness": [
+    0.093,
+    0.44
+   ],
+   "chroma": [
+    0.036,
+    0.099
+   ],
+   "mean hue": 43.8,
+   "center": [
+    0.229,
+    0.046,
+    0.044
+   ],
+   "his": false
+  },
+  "cornflower": {
+   "forms": [
+    "cornflower",
+    "cornflower blue"
+   ],
+   "answers": 2726,
+   "users": 2299,
+   "sector": [
+    240.3,
+    288.3
+   ],
+   "lightness": [
+    0.392,
+    0.729
+   ],
+   "chroma": [
+    0.067,
+    0.218
+   ],
+   "mean hue": 267.3,
+   "center": [
+    0.547,
+    -0.006,
+    -0.134
+   ],
+   "his": false
+  },
+  "charcoal": {
+   "forms": [
+    "charcoal"
+   ],
+   "answers": 873,
+   "users": 840,
+   "sector": null,
+   "lightness": [
+    0.078,
+    0.415
+   ],
+   "chroma": [
+    0.009,
+    0.05
+   ],
+   "mean hue": 224.2,
+   "center": [
+    0.224,
+    -0.0,
+    -0.0
+   ],
+   "his": false
+  },
+  "pumpkin": {
+   "forms": [
+    "pumpkin"
+   ],
+   "answers": 940,
+   "users": 882,
+   "sector": [
+    39.7,
+    80.4
+   ],
+   "lightness": [
+    0.53,
+    0.759
+   ],
+   "chroma": [
+    0.127,
+    0.182
+   ],
+   "mean hue": 58.9,
+   "center": [
+    0.642,
+    0.079,
+    0.131
+   ],
+   "his": false
+  },
+  "tangerine": {
+   "forms": [
+    "tangerine"
+   ],
+   "answers": 885,
+   "users": 840,
+   "sector": [
+    35.2,
+    77.1
+   ],
+   "lightness": [
+    0.596,
+    0.783
+   ],
+   "chroma": [
+    0.125,
+    0.189
+   ],
+   "mean hue": 56.3,
+   "center": [
+    0.704,
+    0.088,
+    0.132
+   ],
+   "his": false
+  },
+  "raspberry": {
+   "forms": [
+    "raspberry"
+   ],
+   "answers": 949,
+   "users": 819,
+   "sector": [
+    344.1,
+    18.0
+   ],
+   "lightness": [
+    0.32,
+    0.559
+   ],
+   "chroma": [
+    0.115,
+    0.217
+   ],
+   "mean hue": 3.1,
+   "center": [
+    0.444,
+    0.171,
+    0.009
+   ],
+   "his": false
+  },
+  "orchid": {
+   "forms": [
+    "orchid"
+   ],
+   "answers": 1003,
+   "users": 805,
+   "sector": [
+    304.4,
+    348.6
+   ],
+   "lightness": [
+    0.414,
+    0.77
+   ],
+   "chroma": [
+    0.08,
+    0.24
+   ],
+   "mean hue": 326.6,
+   "center": [
+    0.595,
+    0.127,
+    -0.084
+   ],
+   "his": false
+  },
+  "sky": {
+   "forms": [
+    "sky",
+    "sky blue"
+   ],
+   "answers": 29570,
+   "users": 23625,
+   "sector": [
+    195.0,
+    270.0
+   ],
+   "lightness": [
+    0.54,
+    0.863
+   ],
+   "chroma": [
+    0.062,
+    0.176
+   ],
+   "mean hue": 237.5,
+   "center": [
+    0.711,
+    -0.061,
+    -0.096
+   ],
+   "his": false
+  },
+  "emerald": {
+   "forms": [
+    "emerald",
+    "emerald green"
+   ],
+   "answers": 1591,
+   "users": 1413,
+   "sector": [
+    141.1,
+    167.3
+   ],
+   "lightness": [
+    0.328,
+    0.774
+   ],
+   "chroma": [
+    0.084,
+    0.225
+   ],
+   "mean hue": 151.6,
+   "center": [
+    0.576,
+    -0.133,
+    0.072
+   ],
+   "his": false
+  },
+  "jade": {
+   "forms": [
+    "jade"
+   ],
+   "answers": 814,
+   "users": 696,
+   "sector": [
+    130.0,
+    175.7
+   ],
+   "lightness": [
+    0.414,
+    0.827
+   ],
+   "chroma": [
+    0.065,
+    0.179
+   ],
+   "mean hue": 153.9,
+   "center": [
+    0.639,
+    -0.107,
+    0.053
+   ],
+   "his": false
+  },
+  "clay": {
+   "forms": [
+    "clay"
+   ],
+   "answers": 696,
+   "users": 652,
+   "sector": [
+    20.1,
+    94.1
+   ],
+   "lightness": [
+    0.374,
+    0.739
+   ],
+   "chroma": [
+    0.048,
+    0.146
+   ],
+   "mean hue": 48.1,
+   "center": [
+    0.553,
+    0.066,
+    0.073
+   ],
+   "his": false
+  },
+  "mahogany": {
+   "forms": [
+    "mahogany"
+   ],
+   "answers": 659,
+   "users": 626,
+   "sector": [
+    3.4,
+    47.5
+   ],
+   "lightness": [
+    0.094,
+    0.455
+   ],
+   "chroma": [
+    0.057,
+    0.143
+   ],
+   "mean hue": 28.3,
+   "center": [
+    0.247,
+    0.081,
+    0.044
+   ],
+   "his": false
+  },
+  "aubergine": {
+   "forms": [
+    "aubergine"
+   ],
+   "answers": 652,
+   "users": 591,
+   "sector": [
+    306.2,
+    5.8
+   ],
+   "lightness": [
+    0.117,
+    0.426
+   ],
+   "chroma": [
+    0.051,
+    0.201
+   ],
+   "mean hue": 333.0,
+   "center": [
+    0.292,
+    0.091,
+    -0.046
+   ],
+   "his": false
+  },
+  "evergreen": {
+   "forms": [
+    "evergreen"
+   ],
+   "answers": 679,
+   "users": 626,
+   "sector": [
+    131.9,
+    176.7
+   ],
+   "lightness": [
+    0.166,
+    0.589
+   ],
+   "chroma": [
+    0.047,
+    0.149
+   ],
+   "mean hue": 151.2,
+   "center": [
+    0.367,
+    -0.076,
+    0.042
+   ],
+   "his": false
+  },
+  "denim": {
+   "forms": [
+    "denim"
+   ],
+   "answers": 610,
+   "users": 559,
+   "sector": [
+    219.8,
+    281.1
+   ],
+   "lightness": [
+    0.26,
+    0.564
+   ],
+   "chroma": [
+    0.053,
+    0.161
+   ],
+   "mean hue": 253.9,
+   "center": [
+    0.435,
+    -0.026,
+    -0.091
+   ],
+   "his": false
+  },
+  "umber": {
+   "forms": [
+    "umber"
+   ],
+   "answers": 555,
+   "users": 517,
+   "sector": [
+    26.2,
+    95.4
+   ],
+   "lightness": [
+    0.19,
+    0.635
+   ],
+   "chroma": [
+    0.045,
+    0.157
+   ],
+   "mean hue": 55.8,
+   "center": [
+    0.457,
+    0.062,
+    0.091
+   ],
+   "his": false
+  },
+  "avocado": {
+   "forms": [
+    "avocado"
+   ],
+   "answers": 583,
+   "users": 508,
+   "sector": [
+    111.5,
+    141.9
+   ],
+   "lightness": [
+    0.458,
+    0.853
+   ],
+   "chroma": [
+    0.08,
+    0.181
+   ],
+   "mean hue": 126.0,
+   "center": [
+    0.68,
+    -0.081,
+    0.112
+   ],
+   "his": false
+  },
+  "ultramarine": {
+   "forms": [
+    "ultramarine"
+   ],
+   "answers": 565,
+   "users": 485,
+   "sector": [
+    246.3,
+    290.7
+   ],
+   "lightness": [
+    0.156,
+    0.598
+   ],
+   "chroma": [
+    0.09,
+    0.263
+   ],
+   "mean hue": 270.2,
+   "center": [
+    0.343,
+    0.001,
+    -0.19
+   ],
+   "his": false
+  },
+  "forest": {
+   "forms": [
+    "forest",
+    "forest green"
+   ],
+   "answers": 16786,
+   "users": 14790,
+   "sector": [
+    127.8,
+    165.2
+   ],
+   "lightness": [
+    0.182,
+    0.547
+   ],
+   "chroma": [
+    0.054,
+    0.149
+   ],
+   "mean hue": 145.1,
+   "center": [
+    0.345,
+    -0.08,
+    0.055
+   ],
+   "his": false
+  },
+  "apricot": {
+   "forms": [
+    "apricot"
+   ],
+   "answers": 417,
+   "users": 400,
+   "sector": [
+    28.3,
+    85.9
+   ],
+   "lightness": [
+    0.637,
+    0.881
+   ],
+   "chroma": [
+    0.078,
+    0.168
+   ],
+   "mean hue": 58.3,
+   "center": [
+    0.753,
+    0.064,
+    0.104
+   ],
+   "his": false
+  },
+  "cerise": {
+   "forms": [
+    "cerise"
+   ],
+   "answers": 466,
+   "users": 411,
+   "sector": [
+    334.5,
+    17.1
+   ],
+   "lightness": [
+    0.422,
+    0.639
+   ],
+   "chroma": [
+    0.139,
+    0.257
+   ],
+   "mean hue": 357.6,
+   "center": [
+    0.535,
+    0.208,
+    -0.009
+   ],
+   "his": false
+  },
+  "lemon": {
+   "forms": [
+    "lemon"
+   ],
+   "answers": 446,
+   "users": 417,
+   "sector": [
+    103.8,
+    123.2
+   ],
+   "lightness": [
+    0.824,
+    0.958
+   ],
+   "chroma": [
+    0.104,
+    0.209
+   ],
+   "mean hue": 113.5,
+   "center": [
+    0.914,
+    -0.068,
+    0.155
+   ],
+   "his": false
+  },
+  "blush": {
+   "forms": [
+    "blush"
+   ],
+   "answers": 439,
+   "users": 401,
+   "sector": [
+    345.6,
+    47.9
+   ],
+   "lightness": [
+    0.509,
+    0.899
+   ],
+   "chroma": [
+    0.044,
+    0.167
+   ],
+   "mean hue": 17.3,
+   "center": [
+    0.687,
+    0.106,
+    0.033
+   ],
+   "his": false
+  },
+  "steel": {
+   "forms": [
+    "steel",
+    "steel blue"
+   ],
+   "answers": 2519,
+   "users": 2217,
+   "sector": [
+    187.4,
+    281.6
+   ],
+   "lightness": [
+    0.314,
+    0.71
+   ],
+   "chroma": [
+    0.029,
+    0.109
+   ],
+   "mean hue": 243.8,
+   "center": [
+    0.517,
+    -0.026,
+    -0.054
+   ],
+   "his": false
+  },
+  "marigold": {
+   "forms": [
+    "marigold"
+   ],
+   "answers": 441,
+   "users": 409,
+   "sector": [
+    70.5,
+    107.6
+   ],
+   "lightness": [
+    0.656,
+    0.903
+   ],
+   "chroma": [
+    0.13,
+    0.179
+   ],
+   "mean hue": 89.6,
+   "center": [
+    0.791,
+    0.001,
+    0.158
+   ],
+   "his": false
+  },
+  "ocean": {
+   "forms": [
+    "ocean",
+    "ocean blue"
+   ],
+   "answers": 2268,
+   "users": 2093,
+   "sector": [
+    188.7,
+    272.8
+   ],
+   "lightness": [
+    0.277,
+    0.7
+   ],
+   "chroma": [
+    0.066,
+    0.21
+   ],
+   "mean hue": 238.6,
+   "center": [
+    0.454,
+    -0.059,
+    -0.097
+   ],
+   "his": false
+  },
+  "bordeaux": {
+   "forms": [
+    "bordeaux"
+   ],
+   "answers": 384,
+   "users": 351,
+   "sector": [
+    343.1,
+    34.2
+   ],
+   "lightness": [
+    0.148,
+    0.423
+   ],
+   "chroma": [
+    0.084,
+    0.168
+   ],
+   "mean hue": 10.0,
+   "center": [
+    0.287,
+    0.12,
+    0.021
+   ],
+   "his": false
+  },
+  "pistachio": {
+   "forms": [
+    "pistachio"
+   ],
+   "answers": 451,
+   "users": 382,
+   "sector": [
+    119.5,
+    153.8
+   ],
+   "lightness": [
+    0.688,
+    0.919
+   ],
+   "chroma": [
+    0.076,
+    0.195
+   ],
+   "mean hue": 136.5,
+   "center": [
+    0.844,
+    -0.096,
+    0.091
+   ],
+   "his": false
+  },
+  "bronze": {
+   "forms": [
+    "bronze"
+   ],
+   "answers": 340,
+   "users": 315,
+   "sector": [
+    44.5,
+    102.0
+   ],
+   "lightness": [
+    0.364,
+    0.71
+   ],
+   "chroma": [
+    0.074,
+    0.143
+   ],
+   "mean hue": 79.0,
+   "center": [
+    0.558,
+    0.023,
+    0.116
+   ],
+   "his": false
+  },
+  "pine": {
+   "forms": [
+    "pine",
+    "pine green"
+   ],
+   "answers": 1364,
+   "users": 1236,
+   "sector": [
+    129.8,
+    181.4
+   ],
+   "lightness": [
+    0.211,
+    0.583
+   ],
+   "chroma": [
+    0.051,
+    0.141
+   ],
+   "mean hue": 151.2,
+   "center": [
+    0.377,
+    -0.078,
+    0.043
+   ],
+   "his": false
+  }
+ },
+ "descriptors": {
+  "pastel": {
+   "answers": 7073,
+   "lightness": [
+    0.546,
+    0.908
+   ],
+   "chroma": [
+    0.058,
+    0.189
+   ]
+  },
+  "neon": {
+   "answers": 10352,
+   "lightness": [
+    0.45,
+    0.869
+   ],
+   "chroma": [
+    0.179,
+    0.28
+   ]
+  },
+  "dusty": {
+   "answers": 2953,
+   "lightness": [
+    0.372,
+    0.738
+   ],
+   "chroma": [
+    0.048,
+    0.152
+   ]
+  }
+ },
+ "wada's descriptors, as people use them": {
+  "light": {
+   "answers": 143798,
+   "lightness": [
+    0.514,
+    0.889
+   ],
+   "chroma": [
+    0.055,
+    0.212
+   ]
+  },
+  "pale": {
+   "answers": 29074,
+   "lightness": [
+    0.558,
+    0.924
+   ],
+   "chroma": [
+    0.044,
+    0.175
+   ]
+  },
+  "dark": {
+   "answers": 87590,
+   "lightness": [
+    0.105,
+    0.542
+   ],
+   "chroma": [
+    0.042,
+    0.184
+   ]
+  },
+  "deep": {
+   "answers": 9811,
+   "lightness": [
+    0.109,
+    0.489
+   ],
+   "chroma": [
+    0.064,
+    0.215
+   ]
+  },
+  "bright": {
+   "answers": 36504,
+   "lightness": [
+    0.406,
+    0.843
+   ],
+   "chroma": [
+    0.144,
+    0.284
+   ]
+  },
+  "muted": {
+   "answers": 1204,
+   "lightness": [
+    0.378,
+    0.737
+   ],
+   "chroma": [
+    0.054,
+    0.172
+   ]
+  }
+ }
+}
